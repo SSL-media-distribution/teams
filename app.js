@@ -72,7 +72,7 @@ function render(){
   let html=`<p class="sum">${head}</p>`;
   if(!hits.length)html+='<div class="empty">No files yet for this selection.</div>';
   const own=f=>mode==='team'&&f.t.includes(team)?`<span class="tag own">${team}</span>`:tagFor(f);
-  let n=0;for(const fo of CFG.folders){const fs=hits.filter(h=>h.c===fo.label);if(fs.length)html+=section(fo,fs,own,mode!=='folder'&&n++>0)}
+  for(const fo of CFG.folders){const fs=hits.filter(h=>h.c===fo.label);if(fs.length)html+=section(fo,fs,own,mode!=='folder')}
   $('#out').innerHTML=html;
 }
 function applyHead(c){$('#title').textContent=c.title;document.title=c.title+' · SSL Gold Cup';if(c.sub)$('#subt').textContent=c.sub;if(c.theme)Object.entries(c.theme).forEach(([k,v])=>document.documentElement.style.setProperty('--'+k,v));if(c.showNav&&c.nav)$('#nav').innerHTML=c.nav.map(n=>`<a href="?p=${n.p}" class="${n.p===PGID?'on':''}">${esc(n.label)}</a>`).join('')}
