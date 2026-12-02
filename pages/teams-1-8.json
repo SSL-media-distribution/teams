@@ -1,0 +1,85 @@
+{
+ "page": "teams-1-8",
+ "dataUrl": "https://script.google.com/macros/s/AKfycbyYspzMrDhZRSarwl1830tvASzz6psAD1aceSIHrrKJy0-NIw-pHICEKO_gtNtjFJuKnA/exec",
+ "title": "Team Files · Gold Cup 1/8",
+ "sub": "Browse by team, by group or by folder. Pick your team to see every file that features it — plus the shared footage from the races you sailed in.",
+ "theme": {
+  "h1": "#4a2104",
+  "acc": "#c2410c",
+  "h3": "#f97316",
+  "t1": "#fff7ed",
+  "t2": "#fed7aa",
+  "t3": "#7c2d12"
+ },
+ "groups": {
+  "A": [
+   "ECU",
+   "NZL",
+   "POR",
+   "SUI"
+  ],
+  "B": [
+   "BRA",
+   "MAS",
+   "POL",
+   "UKR"
+  ],
+  "C": [
+   "CAN",
+   "HUN",
+   "LTU",
+   "SWE"
+  ],
+  "D": [
+   "ARG",
+   "FRA",
+   "THA",
+   "URU"
+  ]
+ },
+ "names": {
+  "ARG": "Argentina",
+  "BRA": "Brazil",
+  "CAN": "Canada",
+  "ECU": "Ecuador",
+  "FRA": "France",
+  "HUN": "Hungary",
+  "LTU": "Lithuania",
+  "MAS": "Malaysia",
+  "NZL": "New Zealand",
+  "POL": "Poland",
+  "POR": "Portugal",
+  "SUI": "Switzerland",
+  "SWE": "Sweden",
+  "THA": "Thailand",
+  "UKR": "Ukraine",
+  "URU": "Uruguay"
+ },
+ "folders": [
+  {
+   "id": "1dZcWYmVyUSNLjw1_atE0HhuoPxcSzh7n",
+   "label": "Interviews",
+   "orig": "01.ITVs"
+  },
+  {
+   "id": "1vlSl301Mr1WCka3minUgFvjeTvKbyhLq",
+   "label": "Broadcast Footage – Selects",
+   "orig": "04.Selects"
+  },
+  {
+   "id": "19MrwPyC5nxfvsM87-TBhWcq6Hv6XrqY0",
+   "label": "Onboard Cameras",
+   "orig": "1.OnB"
+  },
+  {
+   "id": "1YsMg1J3v0Y4N3NFloZhYdQ7IefU2sAk_",
+   "label": "Social Media Clips",
+   "orig": "06.Socials"
+  },
+  {
+   "id": "10gj0SK6v_fzmAJrERYy_4j8TlfgP-HyY",
+   "label": "Athlete Portraits",
+   "orig": "1.Portrait"
+  }
+ ]
+}
