@@ -8,7 +8,7 @@ function fmtDate(d){if(!d)return'';const t=new Date(d+':00Z');return t.toLocaleS
 let mode='team',grp=null,fold=null;
 const PG=window.PAGE;
 const PGID=PG,NOGRP=()=>!Object.keys(CFG.groups||{}).length;
-const CLOSED=new Set((()=>{try{return JSON.parse(localStorage.getItem('tf_closed_'+PGID))||[]}catch(e){return []}})());
+
 const VID=(()=>{try{let v=localStorage.getItem('tf_vid');if(!v){v=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('tf_vid',v)}return v}catch(e){return 'anon'}})();
 function track(ev,o){try{if(!CFG||!CFG.dataUrl)return;const b=JSON.stringify(Object.assign({ev,v:VID,mode,pg:PGID},o||{}));if(!(navigator.sendBeacon&&navigator.sendBeacon(CFG.dataUrl,new Blob([b],{type:'text/plain'}))))fetch(CFG.dataUrl,{method:'POST',body:b,mode:'no-cors',keepalive:true})}catch(e){}}
 function curKey(){return mode==='team'?team:mode==='group'?(grp?'Group '+grp:''):(fold!==null?CFG.folders[fold].label:'')}
@@ -35,10 +35,10 @@ function drawPicker(){
   document.querySelectorAll('.fchip').forEach(b=>b.onclick=()=>{fold=+b.dataset.f;go();track('folder',{key:CFG.folders[fold].label})});
 }
 function go(){const k=mode==='team'?team:mode==='group'&&grp?'group-'+grp:mode==='folder'&&fold!==null?'folder-'+(fold+1):'';history.replaceState(null,'','#'+(k||mode));try{localStorage.setItem('tf_last_'+PGID,k||mode)}catch(e){}drawPicker();render()}
-function section(fo,fs,tagFn){
+function section(fo,fs,tagFn,shut){
   fs.sort((a,b)=>b.d.localeCompare(a.d)||a.n.localeCompare(b.n));
   const subs=[...new Set(fs.map(f=>f.s||''))].sort().reverse();
-  let html=`<section class="card${CLOSED.has(fo.label)?' closed':''}" data-l="${esc(fo.label)}"><div class="ch tg" title="Click to show / hide"><h2>${esc(fo.label)} <span class="o">(${esc(fo.orig)})</span></h2><span class="cnt">${fs.length} files</span></div><div class="cb">`;
+  let html=`<section class="card${shut?' closed':''}" data-l="${esc(fo.label)}"><div class="ch tg" title="Click to show / hide"><h2>${esc(fo.label)} <span class="o">(${esc(fo.orig)})</span></h2><span class="cnt">${fs.length} files</span></div><div class="cb">`;
   const fold=mode==='folder';
   for(const s of subs){
     const items=fs.filter(x=>(x.s||'')===s);
@@ -72,7 +72,7 @@ function render(){
   let html=`<p class="sum">${head}</p>`;
   if(!hits.length)html+='<div class="empty">No files yet for this selection.</div>';
   const own=f=>mode==='team'&&f.t.includes(team)?`<span class="tag own">${team}</span>`:tagFor(f);
-  for(const fo of CFG.folders){const fs=hits.filter(h=>h.c===fo.label);if(fs.length)html+=section(fo,fs,own)}
+  let n=0;for(const fo of CFG.folders){const fs=hits.filter(h=>h.c===fo.label);if(fs.length)html+=section(fo,fs,own,mode!=='folder'&&n++>0)}
   $('#out').innerHTML=html;
 }
 function applyHead(c){$('#title').textContent=c.title;document.title=c.title+' · SSL Gold Cup';if(c.sub)$('#subt').textContent=c.sub;if(c.theme)Object.entries(c.theme).forEach(([k,v])=>document.documentElement.style.setProperty('--'+k,v));if(c.showNav&&c.nav)$('#nav').innerHTML=c.nav.map(n=>`<a href="?p=${n.p}" class="${n.p===PGID?'on':''}">${esc(n.label)}</a>`).join('')}
@@ -114,6 +114,6 @@ fetch('../pages/'+PG+'.json?'+Date.now()).then(r=>{if(!r.ok)throw 'page';return 
   drawPicker();render();
   track('view',{key:location.hash.slice(1)||'home'});
   $('#out').addEventListener('click',e=>{const a=e.target.closest('a.row');if(a)track('file',{key:curKey(),file:a.dataset.fn,cat:a.dataset.fc,fid:a.dataset.fid})});
-  $('#out').addEventListener('click',e=>{const t=e.target.closest('.ch.tg');if(!t)return;const sc=t.parentElement,l=sc.dataset.l;sc.classList.toggle('closed');sc.classList.contains('closed')?CLOSED.add(l):CLOSED.delete(l);try{localStorage.setItem('tf_closed_'+PGID,JSON.stringify([...CLOSED]))}catch(e){}});
+  $('#out').addEventListener('click',e=>{const t=e.target.closest('.ch.tg');if(!t)return;const sc=t.parentElement,l=sc.dataset.l;sc.classList.toggle('closed');try{localStorage.removeItem('tf_closed_'+PGID)}catch(e){}});
   ['#optGroup','#optGen'].forEach(s=>$(s).onchange=render);$('#q').oninput=render;
 }).catch(e=>{document.body.classList.add('ready');$('#out').innerHTML='<div class="empty">Could not load the file list.</div>';console.error(e)});
