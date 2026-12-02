@@ -1,0 +1,38 @@
+name: Refresh static backup copies
+
+on:
+  schedule:
+    - cron: '23 * * * *'   # every hour
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download file lists from Apps Script
+        run: |
+          set -e
+          URL=$(python3 -c "import json,glob;print(json.load(open(sorted(glob.glob('pages/*.json'))[0]))['dataUrl'])")
+          mkdir -p data
+          for f in pages/*.json; do
+            p=$(basename "$f" .json)
+            out="data/$p.b64"
+            if curl -fsSL --max-time 120 "$URL?p=$p" -o /tmp/$p.json \
+               && python3 -c "import json,sys;d=json.load(open('/tmp/$p.json'));sys.exit(0 if isinstance(d.get('files'),list) else 1)"; then
+              gzip -9 -n -c /tmp/$p.json | base64 -w0 > "$out"
+              echo "$p: ok"
+            else
+              echo "$p: failed, keeping previous copy"
+            fi
+          done
+      - name: Commit if changed
+        run: |
+          git config user.name "snapshot-bot"
+          git config user.email "snapshot-bot@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || git commit -m "Refresh static backup copies"
+          git push
