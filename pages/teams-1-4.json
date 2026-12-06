@@ -1,0 +1,90 @@
+{
+ "page": "teams-1-4",
+ "dataUrl": "https://script.google.com/macros/s/AKfycbyYspzMrDhZRSarwl1830tvASzz6psAD1aceSIHrrKJy0-NIw-pHICEKO_gtNtjFJuKnA/exec",
+ "title": "Team Files · Gold Cup 1/4",
+ "sub": "Browse by team, by group or by folder. Pick your team to see every file that features it — plus the shared footage from the races you sailed in.",
+ "theme": {
+  "h1": "#422006",
+  "acc": "#a16207",
+  "h3": "#eab308",
+  "t1": "#fefce8",
+  "t2": "#fef08a",
+  "t3": "#713f12"
+ },
+ "groups": {
+  "A": [
+   "ARG",
+   "DEN",
+   "GBR",
+   "SUI"
+  ],
+  "B": [
+   "AUS",
+   "CAN",
+   "NED",
+   "POR"
+  ],
+  "C": [
+   "BRA",
+   "ESP",
+   "FRA",
+   "ITA"
+  ],
+  "D": [
+   "GER",
+   "LTU",
+   "MAS",
+   "USA"
+  ]
+ },
+ "names": {
+  "ARG": "Argentina",
+  "AUS": "Australia",
+  "BRA": "Brazil",
+  "CAN": "Canada",
+  "DEN": "Denmark",
+  "ESP": "Spain",
+  "FRA": "France",
+  "GBR": "Great Britain",
+  "GER": "Germany",
+  "ITA": "Italy",
+  "LTU": "Lithuania",
+  "MAS": "Malaysia",
+  "NED": "Netherlands",
+  "POR": "Portugal",
+  "SUI": "Switzerland",
+  "USA": "United States"
+ },
+ "folders": [
+  {
+   "id": "14qNkybuvFXQvnZWoBY3_ocMfmgYTiXDb",
+   "label": "Interviews",
+   "orig": "01.ITVs"
+  },
+  {
+   "id": "1lOACttfBJT9wjoqOs7qUYWWw3ZL_PywH",
+   "label": "Broadcast Footage – Selects",
+   "orig": "04.Selects"
+  },
+  {
+   "id": "1U1V_qdsqaNqw2vFoZQCUD1JT21cHKYxM",
+   "label": "Onboard Cameras",
+   "orig": "1.OnB"
+  },
+  {
+   "id": "1k7bUJJtXOD9aOm8DM-1mGaYw9UyVKv2l",
+   "label": "Social Media Clips",
+   "orig": "06.Socials"
+  },
+  {
+   "id": "1_KDD8gAmkvwLwtWOCMtOOiDuM7CbsZph",
+   "label": "Anthems",
+   "orig": "04_Anthems_Rio"
+  },
+  {
+   "id": "1WidvMPjmaxhcQBRPD-NDyb2kkTywPXFD",
+   "label": "Athlete Portraits",
+   "orig": "1.Portrait"
+  }
+ ]
+}
