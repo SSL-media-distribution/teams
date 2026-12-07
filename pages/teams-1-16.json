@@ -29,5 +29,58 @@
    "label": "Athlete Portraits",
    "orig": "1.Portrait"
   }
- ]
+ ],
+ "_legacy": "theme/groups/names/soon below are ONLY for browsers still running the old cached app.js (until 14 Dec 2026). The pages read them from /teams/rounds.json. Delete these keys after 14 Dec.",
+ "theme": {
+  "h1": "#14532d",
+  "acc": "#166534",
+  "h3": "#22c55e",
+  "t1": "#f0fdf4",
+  "t2": "#bbf7d0",
+  "t3": "#14532d"
+ },
+ "groups": {
+  "A": [
+   "ECU",
+   "EST",
+   "HUN",
+   "TAH"
+  ],
+  "B": [
+   "CHI",
+   "MAS",
+   "POR",
+   "RSA"
+  ],
+  "C": [
+   "JPN",
+   "LTU",
+   "MYA",
+   "THA"
+  ],
+  "D": [
+   "CZE",
+   "PER",
+   "UKR",
+   "URU"
+  ]
+ },
+ "names": {
+  "CHI": "Chile",
+  "CZE": "Czechia",
+  "ECU": "Ecuador",
+  "EST": "Estonia",
+  "HUN": "Hungary",
+  "JPN": "Japan",
+  "LTU": "Lithuania",
+  "MAS": "Malaysia",
+  "MYA": "Myanmar",
+  "PER": "Peru",
+  "POR": "Portugal",
+  "RSA": "South Africa",
+  "TAH": "Tahiti",
+  "THA": "Thailand",
+  "UKR": "Ukraine",
+  "URU": "Uruguay"
+ }
 }
