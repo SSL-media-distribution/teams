@@ -1,0 +1,8 @@
+# rounds.json is the shared round config for Media, Teams and admin.sailors.media:
+# readable from other origins and never cached.
+<Files "rounds.json">
+  <IfModule mod_headers.c>
+    Header set Access-Control-Allow-Origin "*"
+    Header set Cache-Control "no-cache"
+  </IfModule>
+</Files>

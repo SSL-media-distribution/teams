@@ -1,0 +1,234 @@
+{
+ "_about": "Shared round settings for all sailors.media pages (Media, Teams, admin). Edit here when the round changes: 'current', each round's 'status' (done | live | soon), groups and team names. Folders and page texts stay in each repo's pages/*.json.",
+ "current": "1-4",
+ "rounds": {
+  "1-32": {
+   "label": "1/32",
+   "status": "done",
+   "color": "#1d5fa8",
+   "theme": {
+    "h1": "#0b1f3a",
+    "acc": "#1d5fa8",
+    "h3": "#3b82f6",
+    "t1": "#eff6ff",
+    "t2": "#bfdbfe",
+    "t3": "#1e3a8a"
+   },
+   "groups": {
+    "A": [
+     "ANT",
+     "COL",
+     "POR",
+     "UKR"
+    ],
+    "B": [
+     "GRE",
+     "KOR",
+     "LTU",
+     "TAH"
+    ],
+    "C": [
+     "CUB",
+     "EST",
+     "MAS",
+     "SEY"
+    ],
+    "D": [
+     "MYA",
+     "OMA",
+     "SGP",
+     "URU"
+    ]
+   }
+  },
+  "1-16": {
+   "label": "1/16",
+   "status": "done",
+   "color": "#24995c",
+   "theme": {
+    "h1": "#14532d",
+    "acc": "#166534",
+    "h3": "#22c55e",
+    "t1": "#f0fdf4",
+    "t2": "#bbf7d0",
+    "t3": "#14532d"
+   },
+   "groups": {
+    "A": [
+     "ECU",
+     "EST",
+     "HUN",
+     "TAH"
+    ],
+    "B": [
+     "CHI",
+     "MAS",
+     "POR",
+     "RSA"
+    ],
+    "C": [
+     "JPN",
+     "LTU",
+     "MYA",
+     "THA"
+    ],
+    "D": [
+     "CZE",
+     "PER",
+     "UKR",
+     "URU"
+    ]
+   }
+  },
+  "1-8": {
+   "label": "1/8",
+   "status": "done",
+   "color": "#e07a1f",
+   "theme": {
+    "h1": "#4a2104",
+    "acc": "#c2410c",
+    "h3": "#f97316",
+    "t1": "#fff7ed",
+    "t2": "#fed7aa",
+    "t3": "#7c2d12"
+   },
+   "groups": {
+    "A": [
+     "ECU",
+     "NZL",
+     "POR",
+     "SUI"
+    ],
+    "B": [
+     "BRA",
+     "MAS",
+     "POL",
+     "UKR"
+    ],
+    "C": [
+     "CAN",
+     "HUN",
+     "LTU",
+     "SWE"
+    ],
+    "D": [
+     "ARG",
+     "FRA",
+     "THA",
+     "URU"
+    ]
+   }
+  },
+  "1-4": {
+   "label": "1/4",
+   "status": "live",
+   "color": "#d4a300",
+   "theme": {
+    "h1": "#422006",
+    "acc": "#a16207",
+    "h3": "#eab308",
+    "t1": "#fefce8",
+    "t2": "#fef08a",
+    "t3": "#713f12"
+   },
+   "groups": {
+    "A": [
+     "ARG",
+     "DEN",
+     "GBR",
+     "SUI"
+    ],
+    "B": [
+     "AUS",
+     "CAN",
+     "NED",
+     "POR"
+    ],
+    "C": [
+     "BRA",
+     "ESP",
+     "FRA",
+     "ITA"
+    ],
+    "D": [
+     "GER",
+     "LTU",
+     "MAS",
+     "USA"
+    ]
+   }
+  },
+  "1-2": {
+   "label": "1/2",
+   "status": "soon",
+   "color": "#b91c1c",
+   "theme": {
+    "h1": "#450a0a",
+    "acc": "#b91c1c",
+    "h3": "#f87171",
+    "t1": "#fef2f2",
+    "t2": "#fecaca",
+    "t3": "#7f1d1d"
+   },
+   "groups": {},
+   "soon": "Semi-finals · 12 December 2026"
+  },
+  "final": {
+   "label": "Final",
+   "status": "soon",
+   "color": "#7e22ce",
+   "theme": {
+    "h1": "#2e1065",
+    "acc": "#7e22ce",
+    "h3": "#c084fc",
+    "t1": "#faf5ff",
+    "t2": "#e9d5ff",
+    "t3": "#581c87"
+   },
+   "groups": {},
+   "soon": "Final and Petit Final · 13 December 2026"
+  }
+ },
+ "names": {
+  "ANT": "Antigua and Barbuda",
+  "ARG": "Argentina",
+  "AUS": "Australia",
+  "BRA": "Brazil",
+  "CAN": "Canada",
+  "CHI": "Chile",
+  "COL": "Colombia",
+  "CUB": "Cuba",
+  "CZE": "Czechia",
+  "DEN": "Denmark",
+  "ECU": "Ecuador",
+  "ESP": "Spain",
+  "EST": "Estonia",
+  "FRA": "France",
+  "GBR": "Great Britain",
+  "GER": "Germany",
+  "GRE": "Greece",
+  "HUN": "Hungary",
+  "ITA": "Italy",
+  "JPN": "Japan",
+  "KOR": "South Korea",
+  "LTU": "Lithuania",
+  "MAS": "Malaysia",
+  "MYA": "Myanmar",
+  "NED": "Netherlands",
+  "NZL": "New Zealand",
+  "OMA": "Oman",
+  "PER": "Peru",
+  "POL": "Poland",
+  "POR": "Portugal",
+  "RSA": "South Africa",
+  "SEY": "Seychelles",
+  "SGP": "Singapore",
+  "SUI": "Switzerland",
+  "SWE": "Sweden",
+  "TAH": "Tahiti",
+  "THA": "Thailand",
+  "UKR": "Ukraine",
+  "URU": "Uruguay",
+  "USA": "United States"
+ }
+}
