@@ -1,8 +1,11 @@
-# rounds.json is the shared round config for Media, Teams and admin.sailors.media:
-# readable from other origins and never cached.
-<Files "rounds.json">
-  <IfModule mod_headers.c>
-    Header set Access-Control-Allow-Origin "*"
+# Hostinger: make browsers revalidate pages, scripts and configs on every visit
+# (default was max-age 7 days for .js, which kept old app.js after updates).
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|js|css|json)$">
     Header set Cache-Control "no-cache"
-  </IfModule>
-</Files>
+  </FilesMatch>
+  # rounds.json is the shared round config for Media, Teams and admin.sailors.media
+  <Files "rounds.json">
+    Header set Access-Control-Allow-Origin "*"
+  </Files>
+</IfModule>

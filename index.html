@@ -6,13 +6,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Team Files · Gold Cup 1/4 · SSL Gold Cup</title>
-<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="app.css?v=r2">
 </head>
 <body>
 <script src="/cookie-sync.js"></script>
 <script>
 // Renders the current round from /teams/rounds.json ("current"). 1-4 is only the emergency fallback.
-fetch('/teams/rounds.json?'+Date.now()).then(r=>r.json()).then(d=>d.current).catch(()=>{try{return JSON.parse(localStorage.getItem('tf_rounds')).current}catch(e){return '1-4'}}).then(c=>{window.PAGE='teams-'+(c||'1-4');const s=document.createElement('script');s.src='app.js';document.body.appendChild(s)});
+fetch('/teams/rounds.json?'+Date.now()).then(r=>r.json()).then(d=>d.current).catch(()=>{try{return JSON.parse(localStorage.getItem('tf_rounds')).current}catch(e){return '1-4'}}).then(c=>{window.PAGE='teams-'+(c||'1-4');const s=document.createElement('script');s.src='app.js?v=r2';document.body.appendChild(s)});
 </script>
 </body>
 </html>
