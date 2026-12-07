@@ -3,58 +3,6 @@
  "dataUrl": "https://script.google.com/macros/s/AKfycbyYspzMrDhZRSarwl1830tvASzz6psAD1aceSIHrrKJy0-NIw-pHICEKO_gtNtjFJuKnA/exec",
  "title": "Team Files · Gold Cup 1/16",
  "sub": "Browse by team, by group or by folder. Pick your team to see every file that features it — plus the shared footage from the races you sailed in.",
- "theme": {
-  "h1": "#14532d",
-  "acc": "#166534",
-  "h3": "#22c55e",
-  "t1": "#f0fdf4",
-  "t2": "#bbf7d0",
-  "t3": "#14532d"
- },
- "groups": {
-  "A": [
-   "ECU",
-   "EST",
-   "HUN",
-   "TAH"
-  ],
-  "B": [
-   "CHI",
-   "MAS",
-   "POR",
-   "RSA"
-  ],
-  "C": [
-   "JPN",
-   "LTU",
-   "MYA",
-   "THA"
-  ],
-  "D": [
-   "CZE",
-   "PER",
-   "UKR",
-   "URU"
-  ]
- },
- "names": {
-  "CHI": "Chile",
-  "CZE": "Czechia",
-  "ECU": "Ecuador",
-  "EST": "Estonia",
-  "HUN": "Hungary",
-  "JPN": "Japan",
-  "LTU": "Lithuania",
-  "MAS": "Malaysia",
-  "MYA": "Myanmar",
-  "PER": "Peru",
-  "POR": "Portugal",
-  "RSA": "South Africa",
-  "TAH": "Tahiti",
-  "THA": "Thailand",
-  "UKR": "Ukraine",
-  "URU": "Uruguay"
- },
  "folders": [
   {
    "id": "1KDkbvdVkss_f_ZTXzPh6coLLG4mGuimz",

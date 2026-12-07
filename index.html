@@ -10,7 +10,9 @@
 </head>
 <body>
 <script src="/cookie-sync.js"></script>
-<script>window.PAGE='teams-1-4';</script>
-<script src="app.js"></script>
+<script>
+// Renders the current round from /teams/rounds.json ("current"). 1-4 is only the emergency fallback.
+fetch('/teams/rounds.json?'+Date.now()).then(r=>r.json()).then(d=>d.current).catch(()=>{try{return JSON.parse(localStorage.getItem('tf_rounds')).current}catch(e){return '1-4'}}).then(c=>{window.PAGE='teams-'+(c||'1-4');const s=document.createElement('script');s.src='app.js';document.body.appendChild(s)});
+</script>
 </body>
 </html>
