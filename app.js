@@ -1,4 +1,4 @@
-document.body.insertAdjacentHTML('afterbegin',"<div class=\"wrap\">\n  <header class=\"hero\"><h1 id=\"title\">SSL Gold Cup</h1><p id=\"subt\"></p><nav class=\"nav\" id=\"nav\"></nav></header>\n  <section class=\"panel\">\n    <div class=\"tabs\" id=\"tabs\"><button data-m=\"team\" class=\"on\">By team</button><button data-m=\"group\">By group</button><button data-m=\"folder\">By folder</button></div>\n    <div id=\"pick\"></div>\n    <div class=\"opts\">\n      <label id=\"lGroup\"><input type=\"checkbox\" id=\"optGroup\" checked> Include group footage &amp; graphics</label>\n      <label id=\"lGen\"><input type=\"checkbox\" id=\"optGen\"> Include general files (all teams)</label>\n      <input type=\"search\" id=\"q\" placeholder=\"Filter by file name…\">\n    </div>\n  </section>\n  <div id=\"out\"><div class=\"empty\">Select a team above.</div></div>\n  <p class=\"free\"><b>Free to use.</b> All materials on this page may be used free of charge by media, teams and partners to promote the teams and the SSL Gold Cup Rio 2026. Please credit: <i>© SSL Gold Cup</i>.</p>\n  <p class=\"foot\" id=\"foot\"></p>\n</div>");
+document.body.insertAdjacentHTML('afterbegin',"<div class=\"wrap\">\n  <header class=\"hero\"><h1 id=\"title\">SSL Gold Cup</h1><p id=\"subt\"></p><nav class=\"nav\" id=\"nav\"></nav></header>\n  <div class=\"cols\">\n  <section class=\"panel\">\n    <div class=\"tabs\" id=\"tabs\"><button data-m=\"team\" class=\"on\">By team</button><button data-m=\"group\">By group</button><button data-m=\"folder\">By folder</button></div>\n    <div id=\"pick\"></div>\n    <div class=\"opts\">\n      <label id=\"lGroup\"><input type=\"checkbox\" id=\"optGroup\" checked> Include group footage &amp; graphics</label>\n      <label id=\"lGen\"><input type=\"checkbox\" id=\"optGen\"> Include general files (all teams)</label>\n      <input type=\"search\" id=\"q\" placeholder=\"Filter by file name…\">\n    </div>\n  </section>\n  <aside class=\"news\" id=\"news\" hidden></aside>\n  <div id=\"out\"><div class=\"empty\">Select a team above.</div></div>\n  <p class=\"free\"><b>Free to use.</b> All materials on this page may be used free of charge by media, teams and partners to promote the teams and the SSL Gold Cup Rio 2026. Please credit: <i>© SSL Gold Cup</i>.</p>\n  </div>\n  <p class=\"foot\" id=\"foot\"></p>\n</div>");
 const $=s=>document.querySelector(s);setTimeout(()=>document.body.classList.add('ready'),6000);
 let CFG,DATA,team=null;
 const T2G={};
@@ -13,10 +13,23 @@ const PGID=PG,NOGRP=()=>!Object.keys(CFG.groups||{}).length;
 const VID=(()=>{try{let v=localStorage.getItem('tf_vid');if(!v){v=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('tf_vid',v)}return v}catch(e){return 'anon'}})();
 function track(ev,o){try{if(!CFG||!CFG.dataUrl)return;const b=JSON.stringify(Object.assign({ev,v:VID,mode,pg:PGID},o||{}));if(!(navigator.sendBeacon&&navigator.sendBeacon(CFG.dataUrl,new Blob([b],{type:'text/plain'}))))fetch(CFG.dataUrl,{method:'POST',body:b,mode:'no-cors',keepalive:true})}catch(e){}}
 function curKey(){return mode==='team'?team:mode==='group'?(grp?'Group '+grp:''):(fold!==null?CFG.folders[fold].label:'')}
+// Drive links and inline icons (inline SVG, so they never depend on an icon font)
+const VIEW=id=>'https://drive.google.com/file/d/'+encodeURIComponent(id)+'/view';
+const DL=id=>'https://drive.usercontent.google.com/download?id='+encodeURIComponent(id)+'&export=download';
+const FOLDER=id=>'https://drive.google.com/drive/folders/'+encodeURIComponent(id);
+const SVG=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+const SV={dl:SVG('M12 4v11M7 10l5 5 5-5M5 20h14'),ln:SVG('M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1'),fo:SVG('M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'),dn:SVG('M6 9l6 6 6-6')};
+const fdata=f=>`data-fid="${esc(f.id)}" data-fn="${esc(f.n)}" data-fc="${esc(f.c)}"`;
+// Download + copy/share link, for files only (never folders)
+function acts(f){return `<span class="acts"><a class="fa" ${fdata(f)} href="${DL(f.id)}" target="_blank" rel="noopener" title="Download" aria-label="Download ${esc(f.n)}">${SV.dl}</a><button type="button" class="fs" ${fdata(f)} title="Copy link" aria-label="Copy link to ${esc(f.n)}">${SV.ln}</button></span>`}
+// Circles: a team is dark in its group's colour, a group is light; no group known -> neutral
+function dot(code,g,isTeam,title){
+  const st=isTeam?(g?`background:var(--g${g}3);border-color:var(--g${g}3);color:#fff`:'background:#374151;border-color:#374151;color:#fff'):`background:var(--g${g}1);border-color:var(--g${g}2);color:var(--g${g}3)`;
+  return `<span class="dot" style="${st}" title="${esc(title||code)}">${esc(code)}</span>`;
+}
 function tagFor(f){
-  if(f.t.length)return f.t.map(t=>`<span class="tag" style="background:var(--g${T2G[t]}1);color:var(--g${T2G[t]}3)">${t}</span>`).join(' ');
-  if(f.g.length)return f.g.map(g=>`<span class="tag" style="background:var(--g${g}1);color:var(--g${g}3)">Group ${g}</span>`).join(' ');
-  return '<span class="tag gen">All teams</span>';
+  const h=f.t.map(t=>dot(t,T2G[t],1,CFG.names[t]||t)).concat(f.g.map(g=>dot(g,g,0,'Group '+g)));
+  return h.length?h.join(''):'<span class="tag gen">All teams</span>';
 }
 function drawPicker(){
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
@@ -44,7 +57,7 @@ function section(fo,fs,tagFn,shut){
   for(const s of subs){
     const items=fs.filter(x=>(x.s||'')===s);
     const rows=items.map(f=>{const [ic,lab]=ICON(f.m);
-      return `<a class="row" data-fid="${esc(f.id)}" data-fn="${esc(f.n)}" data-fc="${esc(f.c)}" href="https://drive.google.com/file/d/${encodeURIComponent(f.id)}/view" target="_blank" rel="noopener"><span class="ic ${ic}">${lab}</span><span class="fn">${esc(f.n)}<small>${fmtDate(f.d)}</small></span><span>${tagFn(f)}</span></a>`}).join('');
+      return `<div class="row"><span class="ic ${ic}">${lab}</span><a class="fn" ${fdata(f)} href="${VIEW(f.id)}" target="_blank" rel="noopener">${esc(f.n)}<small>${fmtDate(f.d)}</small></a><span class="tags">${tagFn(f)}</span>${acts(f)}</div>`}).join('');
     const name=esc(s.replace(/_/g,' ')||'Main folder');
     if(fold)html+=`<details class="dsub"${subs.length===1?" open":""}><summary><span class="fo">&#128193;</span>${name}<span class="cnt">${items.length} files</span></summary>${rows}</details>`;
     else{if(subs.length>1||s)html+=`<div class="sub">${name}</div>`;html+=rows}
@@ -72,10 +85,62 @@ function render(){
   }
   let html=`<p class="sum">${head}</p>`;
   if(!hits.length)html+='<div class="empty">No files yet for this selection.</div>';
-  const own=f=>mode==='team'&&f.t.includes(team)?`<span class="tag own">${team}</span>`:tagFor(f);
-  for(const fo of CFG.folders){const fs=hits.filter(h=>h.c===fo.label);if(fs.length)html+=section(fo,fs,own,mode!=='folder')}
+  for(const fo of CFG.folders){const fs=hits.filter(h=>h.c===fo.label);if(fs.length)html+=section(fo,fs,tagFor,mode!=='folder')}
   $('#out').innerHTML=html;
 }
+// ---- Recently uploaded: files of the same folder uploaded within 15 min form one series ----
+const GAP=15*60000,TZR='America/Sao_Paulo';
+let NEWS=[],NEWSX=0;const newsN=()=>(matchMedia('(min-width:900px)').matches?8:4)+NEWSX;
+const tOf=f=>Date.parse(f.d+':00Z');
+function buildNews(){
+  const by={};
+  DATA.files.forEach(f=>{if(!f.d)return;const k=f.c+'|'+(f.s||'');(by[k]=by[k]||[]).push(f)});
+  const out=[];
+  Object.values(by).forEach(fs=>{fs.sort((a,b)=>b.d.localeCompare(a.d)||a.n.localeCompare(b.n));let cur=null,prev=0;
+    fs.forEach(f=>{const t=tOf(f);if(!cur||prev-t>GAP){cur={c:f.c,s:f.s||'',t,files:[]};out.push(cur)}cur.files.push(f);prev=t})});
+  NEWS=out.sort((a,b)=>b.t-a.t);
+}
+function ago(t){const m=Math.round((Date.now()-t)/60000);if(m<1)return 'just now';if(m<60)return m+' min';const h=Math.round(m/60);if(h<24)return h+' h';return new Date(t).toLocaleDateString('en-GB',{day:'2-digit',month:'short',timeZone:TZR})}
+const dayOf=t=>new Date(t).toLocaleDateString('en-GB',{timeZone:TZR});
+function newsItem(s){
+  const ts=[...new Set(s.files.flatMap(f=>f.t))].sort(),gs=[...new Set(s.files.flatMap(f=>f.g.concat(f.t.map(t=>T2G[t]).filter(Boolean))))].sort();
+  // circle: one team -> team; else one group -> group; else type of material
+  const circ=ts.length===1?dot(ts[0],T2G[ts[0]],1,CFG.names[ts[0]]||ts[0]):gs.length===1?dot(gs[0],gs[0],0,'Group '+gs[0]):`<span class="dot ty">${ICON(s.files[0].m)[1]}</span>`;
+  const head=`<div class="nm"><b>${esc(s.c)}${s.s?' › '+esc(s.s.replace(/\//g,' › ').replace(/_/g,' ')):''}</b> · ${ago(s.t)}</div>`;
+  if(s.files.length===1){const f=s.files[0];
+    return `<div class="ni">${circ}<div class="nb">${head}<a class="nn" ${fdata(f)} href="${VIEW(f.id)}" target="_blank" rel="noopener">${esc(f.n)}</a></div>${acts(f)}</div>`}
+  const cnt={};s.files.forEach(f=>{if(f.p)cnt[f.p]=(cnt[f.p]||0)+1});
+  const fo=CFG.folders.find(x=>x.label===s.c),pid=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0]||(fo&&fo.id);
+  const what=s.files.length+' files'+(ts.length&&ts.length<=6?' · '+ts.join(' '):gs.length?(gs.length>1?' · Groups ':' · Group ')+gs.join(', '):'');
+  const link=pid?`<a class="nl" href="${FOLDER(pid)}" target="_blank" rel="noopener" data-pid="${esc(pid)}" data-fc="${esc(s.c)}">${SV.fo}<span>${esc(what)}</span></a>`:`<span class="nl">${esc(what)}</span>`;
+  const files=s.files.map(f=>`<div class="nf"><a class="nn" ${fdata(f)} href="${VIEW(f.id)}" target="_blank" rel="noopener">${esc(f.n)}</a>${acts(f)}</div>`).join('');
+  return `<div class="ni">${circ}<div class="nb">${head}${link}</div><button type="button" class="nt" aria-expanded="false" aria-label="Show files">${SV.dn}</button></div><div class="nfs" hidden>${files}</div>`;
+}
+function drawNews(){
+  const el=$('#news');if(!el)return;
+  if(!NEWS.length){el.hidden=true;return}
+  const last=NEWS[0].t,o={hour:'2-digit',minute:'2-digit',timeZone:TZR};if(dayOf(last)!==dayOf(Date.now())){o.day='2-digit';o.month='short'}
+  el.hidden=false;
+  el.innerHTML=`<div class="nh"><h2><span class="live"></span>Recently uploaded</h2><span class="nw">Last file ${new Date(last).toLocaleString('en-GB',o)} · Rio time</span></div><div class="nlist">${NEWS.slice(0,newsN()).map(newsItem).join('')}</div>${NEWS.length>newsN()?'<button type="button" class="nmore">Show more</button>':''}`;
+}
+function toast(m){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),1600)}
+function shareLink(b){
+  const url=VIEW(b.dataset.fid),n=b.dataset.fn;
+  track('share',{key:b.closest('#news')?'news':curKey(),file:n,cat:b.dataset.fc,fid:b.dataset.fid});
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){navigator.share({title:n,url}).catch(()=>{});return}
+  const old=()=>{const t=document.createElement('textarea');t.value=url;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}t.remove();if(ok)toast('Link copied');else prompt('Copy this link:',url)};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(()=>toast('Link copied'),old);else old();
+}
+// one listener for file links, downloads, share buttons and the news box
+document.addEventListener('click',e=>{
+  const fs=e.target.closest('button.fs');if(fs){shareLink(fs);return}
+  const inNews=!!e.target.closest('#news'),key=inNews?'news':(CFG?curKey():'');
+  const fa=e.target.closest('a.fa');if(fa){track('download',{key,file:fa.dataset.fn,cat:fa.dataset.fc,fid:fa.dataset.fid});return}
+  const fn=e.target.closest('a.fn,a.nn');if(fn){track('file',{key,file:fn.dataset.fn,cat:fn.dataset.fc,fid:fn.dataset.fid});return}
+  const nl=e.target.closest('a.nl');if(nl){track('folder',{key:'news',cat:nl.dataset.fc,fid:nl.dataset.pid});return}
+  const nt=e.target.closest('button.nt');if(nt){const box=nt.parentElement.nextElementSibling,open=nt.getAttribute('aria-expanded')==='true';box.hidden=open;nt.setAttribute('aria-expanded',String(!open));nt.setAttribute('aria-label',open?'Show files':'Hide files');return}
+  if(e.target.closest('button.nmore')){NEWSX+=8;drawNews()}
+});
 function applyHead(c){$('#title').textContent=c.title;document.title=c.title+' · SSL Gold Cup';if(c.sub)$('#subt').textContent=c.sub;if(c.theme)Object.entries(c.theme).forEach(([k,v])=>document.documentElement.style.setProperty('--'+k,v));if(c.showNav&&c.nav)$('#nav').innerHTML=c.nav.map(n=>`<a href="?p=${n.p}" class="${n.p===PGID?'on':''}">${esc(n.label)}</a>`).join('')}
 function folderFallback(c){CFG=c;applyHead(c);document.body.classList.add('ready');document.querySelector('.panel').style.display='none';
   $('#out').innerHTML='<p class="sum"><b>Folders</b> <span class="hint">— the file list is temporarily unavailable, open the folders directly in Google Drive</span></p><div class="fchips" style="margin-top:10px">'+c.folders.map(f=>`<a class="fchip" style="text-decoration:none" target="_blank" rel="noopener" data-fid="${esc(f.id)}" href="https://drive.google.com/drive/folders/${encodeURIComponent(f.id)}"><b>${esc(f.label)}</b><small>${esc(f.orig)} · open in Google Drive ↗</small></a>`).join('')+'</div>';
@@ -114,8 +179,10 @@ fetch('../pages/'+PG+'.json?'+Date.now()).then(r=>{if(!r.ok)throw 'page';return 
   {const k=mode==='team'&&team?team:mode==='group'&&grp?'group-'+grp:mode==='folder'&&fold!==null?'folder-'+(fold+1):mode;try{localStorage.setItem('tf_last_'+PGID,k)}catch(e){}if(k!==mode)history.replaceState(null,'','#'+k)}
   document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;go()});
   drawPicker();render();
+  buildNews();drawNews();
+  {let w=innerWidth>=900;addEventListener('resize',()=>{const n=innerWidth>=900;if(n!==w){w=n;drawNews()}})}
+  setInterval(()=>{if(!document.querySelector('#news .nt[aria-expanded=true]'))drawNews()},60000); // keep "N min" fresh
   track('view',{key:location.hash.slice(1)||'home'});
-  $('#out').addEventListener('click',e=>{const a=e.target.closest('a.row');if(a)track('file',{key:curKey(),file:a.dataset.fn,cat:a.dataset.fc,fid:a.dataset.fid})});
   $('#out').addEventListener('click',e=>{const t=e.target.closest('.ch.tg');if(!t)return;const sc=t.parentElement,l=sc.dataset.l;sc.classList.toggle('closed');try{localStorage.removeItem('tf_closed_'+PGID)}catch(e){}});
   ['#optGroup','#optGen'].forEach(s=>$(s).onchange=render);$('#q').oninput=render;
 }).catch(e=>{document.body.classList.add('ready');$('#out').innerHTML='<div class="empty">Could not load the file list.</div>';console.error(e)});
