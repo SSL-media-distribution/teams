@@ -64,7 +64,7 @@ function section(fo,fs,tagFn,shut){
   }
   return html+'</div></section>';
 }
-function render(){
+function renderList(){
   const q=$('#q').value.trim().toLowerCase(),incGen=$('#optGen').checked,qf=f=>!q||f.n.toLowerCase().includes(q);
   let hits=[],head='';
   if(mode==='team'){
@@ -87,6 +87,16 @@ function render(){
   if(!hits.length)html+='<div class="empty">No files yet for this selection.</div>';
   for(const fo of CFG.folders){const fs=hits.filter(h=>h.c===fo.label);if(fs.length)html+=section(fo,fs,tagFor,mode!=='folder')}
   $('#out').innerHTML=html;
+  return hits;
+}
+// The news box shows exactly the files of the current view (same team/group/folder, checkboxes and name filter);
+// with nothing selected yet it shows every file of the page.
+let NSRC=null,NKEY='';
+function render(){
+  const hits=renderList();
+  NSRC=hits||null;
+  const k=mode+'|'+(curKey()||'');if(k!==NKEY){NKEY=k;NEWSX=0}
+  if(DATA){buildNews();drawNews()}
 }
 // ---- Recently uploaded: files of the same folder uploaded within 15 min form one series ----
 const GAP=15*60000,TZR='America/Sao_Paulo';
@@ -94,18 +104,21 @@ let NEWS=[],NEWSX=0;const newsN=()=>(matchMedia('(min-width:900px)').matches?8:4
 const tOf=f=>Date.parse(f.d+':00Z');
 function buildNews(){
   const by={};
-  DATA.files.forEach(f=>{if(!f.d)return;const k=f.c+'|'+(f.s||'');(by[k]=by[k]||[]).push(f)});
+  (NSRC||DATA.files).forEach(f=>{if(!f.d)return;const k=f.c+'|'+(f.s||'');(by[k]=by[k]||[]).push(f)});
   const out=[];
   Object.values(by).forEach(fs=>{fs.sort((a,b)=>b.d.localeCompare(a.d)||a.n.localeCompare(b.n));let cur=null,prev=0;
     fs.forEach(f=>{const t=tOf(f);if(!cur||prev-t>GAP){cur={c:f.c,s:f.s||'',t,files:[]};out.push(cur)}cur.files.push(f);prev=t})});
   NEWS=out.sort((a,b)=>b.t-a.t);
 }
 function ago(t){const m=Math.round((Date.now()-t)/60000);if(m<1)return 'just now';if(m<60)return m+' min';const h=Math.round(m/60);if(h<24)return h+' h';return new Date(t).toLocaleDateString('en-GB',{day:'2-digit',month:'short',timeZone:TZR})}
+// type of material (not file format) for the circle when a series has no single team or group
+const TYPES={'Interviews':'ITV','Onboard Cameras':'ONB','Broadcast Footage – Selects':'SEL','Broadcast Footage':'BRC','Social Media Clips':'SOC','Highlights':'HL','Rough Cuts':'RC','VNR':'VNR','Results and graphics':'GFX','Anthems':'ANT','Athlete Portraits':'PHO','Photo':'PHO'};
+function typeOf(s){if(/(^|\/)ITVs?$/i.test(s.s))return 'ITV';if(TYPES[s.c])return TYPES[s.c];const w=s.c.replace(/[^A-Za-z ]/g,' ').trim().split(/\s+/);return (w.length>1?w.map(x=>x[0]).join(''):w[0].slice(0,3)).slice(0,3).toUpperCase()}
 const dayOf=t=>new Date(t).toLocaleDateString('en-GB',{timeZone:TZR});
 function newsItem(s){
   const ts=[...new Set(s.files.flatMap(f=>f.t))].sort(),gs=[...new Set(s.files.flatMap(f=>f.g.concat(f.t.map(t=>T2G[t]).filter(Boolean))))].sort();
   // circle: one team -> team; else one group -> group; else type of material
-  const circ=ts.length===1?dot(ts[0],T2G[ts[0]],1,CFG.names[ts[0]]||ts[0]):gs.length===1?dot(gs[0],gs[0],0,'Group '+gs[0]):`<span class="dot ty">${ICON(s.files[0].m)[1]}</span>`;
+  const circ=ts.length===1?dot(ts[0],T2G[ts[0]],1,CFG.names[ts[0]]||ts[0]):gs.length===1?dot(gs[0],gs[0],0,'Group '+gs[0]):`<span class="dot ty" title="${esc(s.c)}">${esc(typeOf(s))}</span>`;
   const head=`<div class="nm"><b>${esc(s.c)}${s.s?' › '+esc(s.s.replace(/\//g,' › ').replace(/_/g,' ')):''}</b> · ${ago(s.t)}</div>`;
   if(s.files.length===1){const f=s.files[0];
     return `<div class="ni">${circ}<div class="nb">${head}<a class="nn" ${fdata(f)} href="${VIEW(f.id)}" target="_blank" rel="noopener">${esc(f.n)}</a></div>${acts(f)}</div>`}
@@ -118,10 +131,11 @@ function newsItem(s){
 }
 function drawNews(){
   const el=$('#news');if(!el)return;
-  if(!NEWS.length){el.hidden=true;return}
-  const last=NEWS[0].t,o={hour:'2-digit',minute:'2-digit',timeZone:TZR};if(dayOf(last)!==dayOf(Date.now())){o.day='2-digit';o.month='short'}
   el.hidden=false;
-  el.innerHTML=`<div class="nh"><h2><span class="live"></span>Recently uploaded</h2><span class="nw">Last file ${new Date(last).toLocaleString('en-GB',o)} · Rio time</span></div><div class="nlist">${NEWS.slice(0,newsN()).map(newsItem).join('')}</div>${NEWS.length>newsN()?'<button type="button" class="nmore">Show more</button>':''}`;
+  const ctx=NSRC?(mode==='team'?team:mode==='group'?'Group '+grp:CFG.folders[fold].label):'All files';
+  if(!NEWS.length){el.innerHTML=`<div class="nh"><h2><span class="live"></span>Recently uploaded</h2><span class="nw">${esc(ctx)}</span></div><div class="nempty">No files for this selection yet.</div>`;return}
+  const last=NEWS[0].t,o={hour:'2-digit',minute:'2-digit',timeZone:TZR};if(dayOf(last)!==dayOf(Date.now())){o.day='2-digit';o.month='short'}
+  el.innerHTML=`<div class="nh"><h2><span class="live"></span>Recently uploaded</h2><span class="nw">${esc(ctx)} · last file ${new Date(last).toLocaleString('en-GB',o)} · Rio time</span></div><div class="nlist">${NEWS.slice(0,newsN()).map(newsItem).join('')}</div>${NEWS.length>newsN()?'<button type="button" class="nmore">Show more</button>':''}`;
 }
 function toast(m){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),1600)}
 function shareLink(b){
@@ -179,7 +193,6 @@ fetch('../pages/'+PG+'.json?'+Date.now()).then(r=>{if(!r.ok)throw 'page';return 
   {const k=mode==='team'&&team?team:mode==='group'&&grp?'group-'+grp:mode==='folder'&&fold!==null?'folder-'+(fold+1):mode;try{localStorage.setItem('tf_last_'+PGID,k)}catch(e){}if(k!==mode)history.replaceState(null,'','#'+k)}
   document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;go()});
   drawPicker();render();
-  buildNews();drawNews();
   {let w=innerWidth>=900;addEventListener('resize',()=>{const n=innerWidth>=900;if(n!==w){w=n;drawNews()}})}
   setInterval(()=>{if(!document.querySelector('#news .nt[aria-expanded=true]'))drawNews()},60000); // keep "N min" fresh
   track('view',{key:location.hash.slice(1)||'home'});
