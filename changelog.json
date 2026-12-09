@@ -1,15 +1,20 @@
 {
   "_doc": "Shared changelog of sailors.media (Media + Teams + Apps Script). 'version' = what is live on production. New work on the dev branch goes to 'unreleased'; when dev is merged to main, move those entries into a new release on top of 'releases' and bump 'version'. Shown only on dev.sailors.media and local dev servers (click the version in the footer).",
-  "version": "1.1",
-  "unreleased": [
-    {
-      "area": [
-        "Teams"
-      ],
-      "text": "Copy-link and open-folder icons on sections and subfolders (same as Media)"
-    }
-  ],
+  "version": "1.2",
+  "unreleased": [],
   "releases": [
+    {
+      "version": "1.2",
+      "date": "2026-12-09",
+      "notes": [
+        {
+          "area": [
+            "Teams"
+          ],
+          "text": "Copy-link and open-folder icons on sections and subfolders (same as Media)"
+        }
+      ]
+    },
     {
       "version": "1.1",
       "date": "2026-12-09",
