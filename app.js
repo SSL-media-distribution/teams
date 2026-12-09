@@ -22,8 +22,8 @@ const FOLDER=id=>'https://drive.google.com/drive/folders/'+encodeURIComponent(id
 const SVG=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
 const SV={dl:SVG('M12 4v11M7 10l5 5 5-5M5 20h14'),ln:SVG('M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1'),fo:SVG('M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'),dn:SVG('M6 9l6 6 6-6')};
 const fdata=f=>`data-fid="${esc(f.id)}" data-fn="${esc(f.n)}" data-fc="${esc(f.c)}"`;
-// Download + copy/share link, for files only (never folders)
-function acts(f){return `<span class="acts"><a class="fa" ${fdata(f)} href="${DL(f.id)}" target="_blank" rel="noopener" title="Download" aria-label="Download ${esc(f.n)}">${SV.dl}</a><button type="button" class="fs" ${fdata(f)} title="Copy link" aria-label="Copy link to ${esc(f.n)}">${SV.ln}</button></span>`}
+// Copy/share link + download, for files only (never folders). Order as on Media: copy link left, download right
+function acts(f){return `<span class="acts"><button type="button" class="fs" ${fdata(f)} title="Copy link" aria-label="Copy link to ${esc(f.n)}">${SV.ln}</button><a class="fa" ${fdata(f)} href="${DL(f.id)}" target="_blank" rel="noopener" title="Download" aria-label="Download ${esc(f.n)}">${SV.dl}</a></span>`}
 // Circles: a team is dark in its group's colour, a group is light; no group known -> neutral
 function dot(code,g,isTeam,title){
   const st=isTeam?(g?`background:var(--g${g}3);border-color:var(--g${g}3);color:#fff`:'background:#374151;border-color:#374151;color:#fff'):`background:var(--g${g}1);border-color:var(--g${g}2);color:var(--g${g}3)`;
