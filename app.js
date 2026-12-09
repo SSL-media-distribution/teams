@@ -37,6 +37,11 @@ const SV={dl:SVG('M12 4v11M7 10l5 5 5-5M5 20h14'),ln:SVG('M10 14a4 4 0 0 0 5.7 0
 const fdata=f=>`data-fid="${esc(f.id)}" data-fn="${esc(f.n)}" data-fc="${esc(f.c)}"`;
 // Copy/share link + download, for files only (never folders). Order as on Media: copy link left, download right
 function acts(f){return `<span class="acts"><button type="button" class="fs" ${fdata(f)} title="Copy link" aria-label="Copy link to ${esc(f.n)}">${SV.ln}</button><a class="fa" ${fdata(f)} href="${DL(f.id)}" target="_blank" rel="noopener" title="Download" aria-label="Download ${esc(f.n)}">${SV.dl}</a></span>`}
+// Copy folder link + open folder in Drive (sections and subfolders), same order as file actions
+function facts(id,name,cat){if(!id)return '';const d=`data-fid="${esc(id)}" data-fn="${esc(name)}" data-fc="${esc(cat)}" data-url="${FOLDER(id)}" data-k="folder"`;
+  return `<span class="acts"><button type="button" class="fs" ${d} title="Copy folder link" aria-label="Copy link to folder ${esc(name)}">${SV.ln}</button><a class="fa" ${d} href="${FOLDER(id)}" target="_blank" rel="noopener" title="Open folder in Google Drive" aria-label="Open folder ${esc(name)} in Google Drive">${SV.fo}</a></span>`}
+// Folder a set of files sits in (most common p)
+function pidOf(items){const n={};items.forEach(f=>{if(f.p)n[f.p]=(n[f.p]||0)+1});return Object.keys(n).sort((a,b)=>n[b]-n[a])[0]||''}
 // Circles: a team is dark in its group's colour, a group is light; no group known -> neutral
 function dot(code,g,isTeam,title){
   const st=isTeam?(g?`background:var(--g${g}3);border-color:var(--g${g}3);color:#fff`:'background:#374151;border-color:#374151;color:#fff'):`background:var(--g${g}1);border-color:var(--g${g}2);color:var(--g${g}3)`;
@@ -67,15 +72,15 @@ function go(){const k=mode==='team'?team:mode==='group'&&grp?'group-'+grp:mode==
 function section(fo,fs,tagFn,shut){
   fs.sort((a,b)=>b.d.localeCompare(a.d)||a.n.localeCompare(b.n));
   const subs=[...new Set(fs.map(f=>f.s||''))].sort().reverse();
-  let html=`<section class="card${shut?' closed':''}" data-l="${esc(fo.label)}"><div class="ch tg" title="Click to show / hide"><h2>${esc(fo.label)} <span class="o">(${esc(fo.orig)})</span></h2><span class="cnt">${fs.length} files</span></div><div class="cb">`;
+  let html=`<section class="card${shut?' closed':''}" data-l="${esc(fo.label)}"><div class="ch tg" title="Click to show / hide"><h2>${esc(fo.label)} <span class="o">(${esc(fo.orig)})</span></h2><span class="chr"><span class="cnt">${fs.length} files</span>${facts(fo.id,fo.label,fo.label)}</span></div><div class="cb">`;
   const fold=mode==='folder';
   for(const s of subs){
     const items=fs.filter(x=>(x.s||'')===s);
     const rows=items.map(f=>{const [ic,lab]=ICON(f.m);
       return `<div class="row"><span class="ic ${ic}">${lab}</span><a class="fn" ${fdata(f)} href="${VIEW(f.id)}" target="_blank" rel="noopener">${esc(f.n)}<small>${fmtDate(f.d)}</small></a><span class="tags">${tagFn(f)}</span>${acts(f)}</div>`}).join('');
-    const name=esc(s.replace(/_/g,' ')||'Main folder');
-    if(fold)html+=`<details class="dsub"${subs.length===1?" open":""}><summary><span class="fo">&#128193;</span>${name}<span class="cnt">${items.length} files</span></summary>${rows}</details>`;
-    else{if(subs.length>1||s)html+=`<div class="sub">${name}</div>`;html+=rows}
+    const name=esc(s.replace(/_/g,' ')||'Main folder'),fa=facts(s?pidOf(items):fo.id,s?s.split('/').pop().replace(/_/g,' '):fo.label,fo.label);
+    if(fold)html+=`<details class="dsub"${subs.length===1?" open":""}><summary><span class="fo">&#128193;</span>${name}<span class="cnt">${items.length} files</span>${fa}</summary>${rows}</details>`;
+    else{if(subs.length>1||s)html+=`<div class="sub"><span>${name}</span>${fa}</div>`;html+=rows}
   }
   return html+'</div></section>';
 }
@@ -154,17 +159,20 @@ function drawNews(){
 }
 function toast(m){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),1600)}
 function shareLink(b){
-  const url=VIEW(b.dataset.fid),n=b.dataset.fn;
-  track('share',{key:b.closest('#news')?'news':curKey(),file:n,cat:b.dataset.fc,fid:b.dataset.fid});
+  const fol=b.dataset.k==='folder',url=fol?b.dataset.url:VIEW(b.dataset.fid),n=b.dataset.fn;
+  track('share',{key:b.closest('#news')?'news':curKey(),file:fol?'[folder] '+n:n,cat:b.dataset.fc,fid:b.dataset.fid});
   if(navigator.share&&matchMedia('(pointer:coarse)').matches){navigator.share({title:n,url}).catch(()=>{});return}
   const old=()=>{const t=document.createElement('textarea');t.value=url;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}t.remove();if(ok)toast('Link copied');else prompt('Copy this link:',url)};
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(()=>toast('Link copied'),old);else old();
 }
 // one listener for file links, downloads, share buttons and the news box
 document.addEventListener('click',e=>{
-  const fs=e.target.closest('button.fs');if(fs){shareLink(fs);return}
+  const inSum=!!e.target.closest('summary .acts'); // icons in a folder row must not open / close it
+  const fs=e.target.closest('button.fs');if(fs){if(inSum)e.preventDefault();shareLink(fs);return}
   const inNews=!!e.target.closest('#news'),key=inNews?'news':(CFG?curKey():'');
-  const fa=e.target.closest('a.fa');if(fa){track('download',{key,file:fa.dataset.fn,cat:fa.dataset.fc,fid:fa.dataset.fid});return}
+  const fa=e.target.closest('a.fa');if(fa){
+    if(fa.dataset.k==='folder')track('folder',{key,cat:fa.dataset.fc,fid:fa.dataset.fid});else track('download',{key,file:fa.dataset.fn,cat:fa.dataset.fc,fid:fa.dataset.fid});
+    if(inSum){e.preventDefault();window.open(fa.href,'_blank','noopener')}return}
   const fn=e.target.closest('a.fn,a.nn');if(fn){track('file',{key,file:fn.dataset.fn,cat:fn.dataset.fc,fid:fn.dataset.fid});return}
   const nl=e.target.closest('a.nl');if(nl){track('folder',{key:'news',cat:nl.dataset.fc,fid:nl.dataset.pid});return}
   const nt=e.target.closest('button.nt');if(nt){const box=nt.parentElement.nextElementSibling,open=nt.getAttribute('aria-expanded')==='true';box.hidden=open;nt.setAttribute('aria-expanded',String(!open));nt.setAttribute('aria-label',open?'Show files':'Hide files');return}
@@ -211,6 +219,6 @@ fetch('../pages/'+PG+'.json?'+Date.now()).then(r=>{if(!r.ok)throw 'page';return 
   {let w=innerWidth>=900;addEventListener('resize',()=>{const n=innerWidth>=900;if(n!==w){w=n;drawNews()}})}
   setInterval(()=>{if(!document.querySelector('#news .nt[aria-expanded=true]'))drawNews()},60000); // keep "N min" fresh
   track('view',{key:location.hash.slice(1)||'home'});
-  $('#out').addEventListener('click',e=>{const t=e.target.closest('.ch.tg');if(!t)return;const sc=t.parentElement,l=sc.dataset.l;sc.classList.toggle('closed');try{localStorage.removeItem('tf_closed_'+PGID)}catch(e){}});
+  $('#out').addEventListener('click',e=>{const t=!e.target.closest('.acts')&&e.target.closest('.ch.tg');if(!t)return;const sc=t.parentElement,l=sc.dataset.l;sc.classList.toggle('closed');try{localStorage.removeItem('tf_closed_'+PGID)}catch(e){}});
   ['#optGroup','#optGen'].forEach(s=>$(s).onchange=render);$('#q').oninput=render;
 }).catch(e=>{document.body.classList.add('ready');$('#out').innerHTML='<div class="empty">Could not load the file list.</div>';console.error(e)});
