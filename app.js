@@ -1,10 +1,23 @@
-document.body.insertAdjacentHTML('afterbegin',"<div class=\"wrap\">\n  <header class=\"hero\"><h1 id=\"title\">SSL Gold Cup</h1><p id=\"subt\"></p><nav class=\"nav\" id=\"nav\"></nav></header>\n  <div class=\"cols\">\n  <section class=\"panel\">\n    <div class=\"tabs\" id=\"tabs\"><button data-m=\"team\" class=\"on\">By team</button><button data-m=\"group\">By group</button><button data-m=\"folder\">By folder</button></div>\n    <div id=\"pick\"></div>\n    <div class=\"opts\">\n      <label id=\"lGroup\"><input type=\"checkbox\" id=\"optGroup\" checked> Include group footage &amp; graphics</label>\n      <label id=\"lGen\"><input type=\"checkbox\" id=\"optGen\"> Include general files (all teams)</label>\n      <input type=\"search\" id=\"q\" placeholder=\"Filter by file name…\">\n    </div>\n  </section>\n  <aside class=\"news\" id=\"news\" hidden></aside>\n  <div id=\"out\"><div class=\"empty\">Select a team above.</div></div>\n  <p class=\"free\"><b>Free to use.</b> All materials on this page may be used free of charge by media, teams and partners to promote the teams and the SSL Gold Cup Rio 2026. Please credit: <i>© SSL Gold Cup</i>.</p>\n  </div>\n  <p class=\"foot\" id=\"foot\"></p>\n</div>");
+document.body.insertAdjacentHTML('afterbegin',"<div class=\"wrap\">\n  <header class=\"hero\"><h1 id=\"title\">SSL Gold Cup</h1><p id=\"subt\"></p><nav class=\"nav\" id=\"nav\"></nav></header>\n  <div class=\"cols\">\n  <section class=\"panel\">\n    <div class=\"tabs\" id=\"tabs\"><button data-m=\"team\" class=\"on\">By team</button><button data-m=\"group\">By group</button><button data-m=\"folder\">By folder</button></div>\n    <div id=\"pick\"></div>\n    <div class=\"opts\">\n      <label id=\"lGroup\"><input type=\"checkbox\" id=\"optGroup\" checked> Include group footage &amp; graphics</label>\n      <label id=\"lGen\"><input type=\"checkbox\" id=\"optGen\"> Include general files (all teams)</label>\n      <input type=\"search\" id=\"q\" placeholder=\"Filter by file name…\">\n    </div>\n  </section>\n  <aside class=\"news\" id=\"news\" hidden></aside>\n  <div id=\"out\"><div class=\"empty\">Select a team above.</div></div>\n  <p class=\"free\"><b>Free to use.</b> All materials on this page may be used free of charge by media, teams and partners to promote the teams and the SSL Gold Cup Rio 2026. Please credit: <i>© SSL Gold Cup</i>.</p>\n  </div>\n</div><footer class=\"sitefoot\" id=\"sitefoot\"><div id=\"cl\" hidden></div><div class=\"sf\"><span>© SSL Gold Cup</span><span id=\"foot\"></span><span id=\"ver\"></span></div></footer>");
 const $=s=>document.querySelector(s);setTimeout(()=>document.body.classList.add('ready'),6000);
 let CFG,DATA,team=null;
 const T2G={};
 const ICON=m=>m.startsWith('video')?['v','VID']:m.startsWith('image')?['i','IMG']:m.startsWith('text')||m.includes('octet')?['t','TXT']:['o','FILE'];
 function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function fmtDate(d){if(!d)return'';const t=new Date(d+':00Z');return t.toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'})}
+// Footer: version from the shared /teams/changelog.json; the changelog itself is shown only on dev / local servers
+const DEVHOST=/^(dev\.|localhost$|127\.)/.test(location.hostname);
+fetch('/teams/changelog.json?'+Date.now()).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(L=>{
+  const v=$('#ver');if(!L||!L.version)return;
+  if(!DEVHOST){v.innerHTML=`<span class="vb">v${esc(L.version)}</span>`;return}
+  const li=n=>`<li>${(n.area||[]).map(a=>`<span class="clt">${esc(a)}</span>`).join('')}${esc(n.text)}</li>`;
+  const un=L.unreleased||[];
+  $('#cl').innerHTML=`<div class="clw"><h3>Changelog <span class="cld">· visible on dev only</span></h3>`+
+    (un.length?`<h3>On dev, not in production <span class="clu">unreleased</span></h3><ul>${un.map(li).join('')}</ul>`:'')+
+    (L.releases||[]).map(r=>`<h3>v${esc(r.version)} <span class="cld">· ${esc(r.date||'')}</span></h3><ul>${(r.notes||[]).map(li).join('')}</ul>`).join('')+'</div>';
+  v.innerHTML=`<button type="button" class="vb dev" aria-expanded="false" aria-controls="cl">v${esc(L.version)} <span class="vd">dev</span> <span class="va">▴</span></button>`;
+  const b=v.querySelector('button');b.onclick=()=>{const c=$('#cl'),open=c.hidden;c.hidden=!open;b.setAttribute('aria-expanded',String(open));if(open)c.scrollIntoView({block:'nearest',behavior:'smooth'})};
+}).catch(()=>{});
 let mode='team',grp=null,fold=null;
 const PG=window.PAGE;
 const RND=fetch('/teams/rounds.json?'+Date.now()).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(d=>{try{localStorage.setItem('tf_rounds',JSON.stringify(d))}catch(e){}return d}).catch(()=>{try{return JSON.parse(localStorage.getItem('tf_rounds'))}catch(e){return null}});

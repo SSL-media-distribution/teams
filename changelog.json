@@ -1,0 +1,17 @@
+{
+  "_doc": "Shared changelog of sailors.media (Media + Teams + Apps Script). 'version' = what is live on production. New work on the dev branch goes to 'unreleased'; when dev is merged to main, move those entries into a new release on top of 'releases' and bump 'version'. Shown only on dev.sailors.media and local dev servers (click the version in the footer).",
+  "version": "1.0",
+  "unreleased": [
+    { "area": ["Media"], "text": "Copy-link and download icons on every file" },
+    { "area": ["Media"], "text": "Copy-link and open-folder icons on sections and subfolders" },
+    { "area": ["Teams"], "text": "Copy link left of download (same order as Media)" },
+    { "area": ["Media", "Teams"], "text": "Full-width footer with version and file list update" },
+    { "area": ["Media", "Teams"], "text": "No click stats from dev.sailors.media or a local dev server" },
+    { "area": ["Apps Script"], "text": "Media Index version 8: folder id per file, download/share stats" }
+  ],
+  "releases": [
+    { "version": "1.0", "date": "2026-12-07", "notes": [
+      { "area": ["Media", "Teams"], "text": "Baseline: Media and Teams pages on sailors.media, round data from rounds.json" }
+    ] }
+  ]
+}
