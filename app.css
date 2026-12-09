@@ -106,3 +106,8 @@ button.vb{cursor:pointer}button.vb:hover{border-color:var(--acc)}
 .clu{font-size:10px;font-weight:600;padding:1px 7px;border-radius:999px;background:#fef3c7;color:#92400e}
 .cld{font-weight:400;color:var(--muted);font-size:11px}
 @media (max-width:700px){.sf{flex-direction:column;text-align:center;gap:4px}}
+
+/* Folder actions on section headers and subfolders */
+.chr{display:flex;align-items:center;gap:10px}.ch .acts{border-left:0}
+.sub{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:8px;padding-bottom:4px}.sub .acts{text-transform:none;letter-spacing:0}
+.dsub summary .acts{margin-left:2px}
