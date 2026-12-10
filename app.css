@@ -111,3 +111,7 @@ button.vb{cursor:pointer}button.vb:hover{border-color:var(--acc)}
 .chr{display:flex;align-items:center;gap:10px}.ch .acts{border-left:0}
 .sub{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:8px;padding-bottom:4px}.sub .acts{text-transform:none;letter-spacing:0}
 .dsub summary .acts{margin-left:2px}
+
+/* Recently uploaded hidden (SHOW_NEWS=false in app.js): one column, like Media */
+body.nonews #news{display:none}
+@media (min-width:900px){body.nonews .cols{display:block}}

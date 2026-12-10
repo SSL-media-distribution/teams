@@ -8,6 +8,12 @@
         "Teams"
       ],
       "text": "Favicon (browser tab icon) and home-screen icon on every page"
+    },
+    {
+      "area": [
+        "Teams"
+      ],
+      "text": "Recently uploaded box hidden; file list takes the full width"
     }
   ],
   "releases": [

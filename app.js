@@ -1,5 +1,7 @@
 document.body.insertAdjacentHTML('afterbegin',"<div class=\"wrap\">\n  <header class=\"hero\"><h1 id=\"title\">SSL Gold Cup</h1><p id=\"subt\"></p><nav class=\"nav\" id=\"nav\"></nav></header>\n  <div class=\"cols\">\n  <section class=\"panel\">\n    <div class=\"tabs\" id=\"tabs\"><button data-m=\"team\" class=\"on\">By team</button><button data-m=\"group\">By group</button><button data-m=\"folder\">By folder</button></div>\n    <div id=\"pick\"></div>\n    <div class=\"opts\">\n      <label id=\"lGroup\"><input type=\"checkbox\" id=\"optGroup\" checked> Include group footage &amp; graphics</label>\n      <label id=\"lGen\"><input type=\"checkbox\" id=\"optGen\"> Include general files (all teams)</label>\n      <input type=\"search\" id=\"q\" placeholder=\"Filter by file name…\">\n    </div>\n  </section>\n  <aside class=\"news\" id=\"news\" hidden></aside>\n  <div id=\"out\"><div class=\"empty\">Select a team above.</div></div>\n  <p class=\"free\"><b>Free to use.</b> All materials on this page may be used free of charge by media, teams and partners to promote the teams and the SSL Gold Cup Rio 2026. Please credit: <i>© SSL Gold Cup</i>.</p>\n  </div>\n</div><footer class=\"sitefoot\" id=\"sitefoot\"><div id=\"cl\" hidden></div><div class=\"sf\"><span>© SSL Gold Cup</span><span id=\"foot\"></span><span id=\"ver\"></span></div></footer>");
-const $=s=>document.querySelector(s);setTimeout(()=>document.body.classList.add('ready'),6000);
+const $=s=>document.querySelector(s);
+// "Recently uploaded" box: hidden since 10 Dec 2026 (user decision). Set to true to bring it back; the layout follows (body.nonews).
+const SHOW_NEWS=false;document.body.classList.toggle('nonews',!SHOW_NEWS);setTimeout(()=>document.body.classList.add('ready'),6000);
 let CFG,DATA,team=null;
 const T2G={};
 const ICON=m=>m.startsWith('video')?['v','VID']:m.startsWith('image')?['i','IMG']:m.startsWith('text')||m.includes('octet')?['t','TXT']:['o','FILE'];
@@ -150,7 +152,7 @@ function newsItem(s){
   return `<div class="ni">${circ}<div class="nb">${head}${link}</div><button type="button" class="nt" aria-expanded="false" aria-label="Show files">${SV.dn}</button></div><div class="nfs" hidden>${files}</div>`;
 }
 function drawNews(){
-  const el=$('#news');if(!el)return;
+  const el=$('#news');if(!el||!SHOW_NEWS)return;
   el.hidden=false;
   const ctx=NSRC?(mode==='team'?team:mode==='group'?'Group '+grp:CFG.folders[fold].label):'All files';
   if(!NEWS.length){el.innerHTML=`<div class="nh"><h2><span class="live"></span>Recently uploaded</h2><span class="nw">${esc(ctx)}</span></div><div class="nempty">No files for this selection yet.</div>`;return}
