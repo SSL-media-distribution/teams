@@ -15,9 +15,12 @@ fetch('/teams/changelog.json?'+Date.now()).then(r=>{if(!r.ok)throw r.status;retu
   const li=n=>`<li>${(n.area||[]).map(a=>`<span class="clt">${esc(a)}</span>`).join('')}${esc(n.text)}</li>`;
   const un=L.unreleased||[];
   $('#cl').innerHTML=`<div class="clw"><h3>Changelog <span class="cld">· visible on dev only</span></h3>`+
+    `<div class="clr"><p><b>Browser data on this device</b> · ${localStorage.length} items (saved file lists, last selection, sign-up). Clearing makes the page behave like a first visit.</p><button type="button" id="clrb">Reset browser data</button></div>`+
     (un.length?`<h3>On dev, not in production <span class="clu">unreleased</span></h3><ul>${un.map(li).join('')}</ul>`:'')+
     (L.releases||[]).map(r=>`<h3>v${esc(r.version)} <span class="cld">· ${esc(r.date||'')}</span></h3><ul>${(r.notes||[]).map(li).join('')}</ul>`).join('')+'</div>';
   v.innerHTML=`<button type="button" class="vb dev" aria-expanded="false" aria-controls="cl">v${esc(L.version)} <span class="vd">dev</span> <span class="va">▴</span></button>`;
+  // dev only: clear everything this site saved in the browser (localStorage, sessionStorage; the sm_dev cookie and the password login stay), reload without #selection
+  $('#clrb').onclick=e=>{const n=localStorage.length;try{localStorage.clear();sessionStorage.clear()}catch(x){}e.target.disabled=true;e.target.previousElementSibling.innerHTML=`<b>Cleared ${n} items.</b> Reloading the page…`;setTimeout(()=>{location.href=location.pathname},800)};
   const b=v.querySelector('button');b.onclick=()=>{const c=$('#cl'),open=c.hidden;c.hidden=!open;b.setAttribute('aria-expanded',String(open));if(open)c.scrollIntoView({block:'nearest',behavior:'smooth'})};
 }).catch(()=>{});
 let mode='team',grp=null,fold=null;

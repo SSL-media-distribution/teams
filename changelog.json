@@ -14,6 +14,13 @@
         "Apps Script"
       ],
       "text": "Media (v9) and Teams (v14) save sign-ups to the Subscribers tab of the stats sheet"
+    },
+    {
+      "area": [
+        "Media",
+        "Teams"
+      ],
+      "text": "Dev only: \"Reset browser data\" button in the changelog panel clears what the site saved in the browser"
     }
   ],
   "releases": [
