@@ -224,3 +224,26 @@ fetch('../pages/'+PG+'.json?'+Date.now()).then(r=>{if(!r.ok)throw 'page';return 
   $('#out').addEventListener('click',e=>{const t=!e.target.closest('.acts')&&e.target.closest('.ch.tg');if(!t)return;const sc=t.parentElement,l=sc.dataset.l;sc.classList.toggle('closed');try{localStorage.removeItem('tf_closed_'+PGID)}catch(e){}});
   ['#optGroup','#optGen'].forEach(s=>$(s).onchange=render);$('#q').oninput=render;
 }).catch(e=>{document.body.classList.add('ready');$('#out').innerHTML='<div class="empty">Could not load the file list.</div>';console.error(e)});
+
+// "Stay up to date" box above the footer (added 10 Dec 2026): email + consent -> Apps Script doPost (ev 'subscribe')
+// -> stats sheet tab "Subscribers" (one row per address; rows sent from dev are marked "dev"). Hidden after a sign-up.
+(function(){
+  try{if(localStorage.getItem('sm_sub'))return}catch(e){}
+  const w=document.querySelector('.wrap');if(!w)return;
+  w.insertAdjacentHTML('beforeend',`<section class="subs" id="subs"><form id="subf" novalidate>
+<h2>Stay up to date</h2><p class="sd">Leave your email and we'll let you know when new material is available.</p>
+<div class="sr"><input type="email" id="sube" placeholder="name@company.com" autocomplete="email" aria-label="Email address"><button type="submit">Subscribe</button></div>
+<label class="sc"><input type="checkbox" id="subc"><span>I agree that SSL Gold Cup stores my email address to send me updates about new material. I can unsubscribe at any time.</span></label>
+<p class="se" id="suberr" role="alert"></p></form></section>`);
+  const f=$('#subf'),em=$('#sube'),ok=$('#subc'),er=$('#suberr'),bt=f.querySelector('button');
+  em.oninput=ok.onchange=()=>{er.textContent=''};
+  f.onsubmit=ev=>{ev.preventDefault();const m=em.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){er.textContent='Enter a valid email address.';em.focus();return}
+    if(!ok.checked){er.textContent='Tick the box to agree.';return}
+    if(!CFG||!CFG.dataUrl){er.textContent="Couldn't send right now. Try again in a moment.";return}
+    er.textContent='';bt.disabled=true;bt.textContent='Sending…';
+    fetch(CFG.dataUrl,{method:'POST',mode:'no-cors',body:JSON.stringify({ev:'subscribe',email:m,consent:true,pg:PGID,v:VID,dev:NOSTATS})})
+      .then(()=>{try{localStorage.setItem('sm_sub','1')}catch(e){}$('#subs').innerHTML='<p class="sok">&#10003; Thanks, you\'re on the list.</p>'})
+      .catch(()=>{bt.disabled=false;bt.textContent='Subscribe';er.textContent="Couldn't send right now. Try again in a moment."});
+  };
+})();
