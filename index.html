@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow, noarchive"><link rel="icon" type="image/png" href="/favicon.png"><title>SSL Gold Cup · Team Files</title><noscript><meta http-equiv="refresh" content="0;url=1-4/"></noscript></head><body><script>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow, noarchive"><link rel="icon" type="image/png" sizes="32x32" href="/teams/favicon.png"><link rel="apple-touch-icon" href="/teams/apple-touch-icon.png"><title>SSL Gold Cup · Team Files</title><noscript><meta http-equiv="refresh" content="0;url=1-4/"></noscript></head><body><script>
 // Opens the current round from /teams/rounds.json ("current"). 1-4 is only the emergency fallback.
 fetch('/teams/rounds.json?'+Date.now()).then(r=>r.json()).then(d=>d.current).catch(()=>{try{return JSON.parse(localStorage.getItem('tf_rounds')).current}catch(e){return '1-4'}}).then(c=>location.replace((c||'1-4')+'/'+location.hash))
 </script></body></html>
