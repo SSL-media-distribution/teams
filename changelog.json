@@ -21,6 +21,24 @@
         "Teams"
       ],
       "text": "Dev only: \"Reset browser data\" button in the changelog panel clears what the site saved in the browser"
+    },
+    {
+      "area": [
+        "Media"
+      ],
+      "text": "Semi-final (1/2) and Final pages connected to their Drive folders (still marked \"soon\" until the line-ups are known)"
+    },
+    {
+      "area": [
+        "Media"
+      ],
+      "text": "Final page shows the races as \"Grand Final\" and \"Petit Final\" instead of Group A / Group B (groupLabels in rounds.json)"
+    },
+    {
+      "area": [
+        "Media"
+      ],
+      "text": "Fix: a round switched to \"live\" in rounds.json no longer stays on the \"soon\" notice because of the old copy in pages/*.json"
     }
   ],
   "releases": [
