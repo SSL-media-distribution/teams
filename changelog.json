@@ -39,6 +39,12 @@
         "Media"
       ],
       "text": "Fix: a round switched to \"live\" in rounds.json no longer stays on the \"soon\" notice because of the old copy in pages/*.json"
+    },
+    {
+      "area": [
+        "API"
+      ],
+      "text": "New API (PHP + MySQL, private repo api): file list cache, ingest from Apps Script, stats and sign-ups (also still written to the stats sheet), status. Dev only so far"
     }
   ],
   "releases": [
