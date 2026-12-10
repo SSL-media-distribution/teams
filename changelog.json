@@ -1,22 +1,27 @@
 {
   "_doc": "Shared changelog of sailors.media (Media + Teams + Apps Script). 'version' = what is live on production. New work on the dev branch goes to 'unreleased'; when dev is merged to main, move those entries into a new release on top of 'releases' and bump 'version'. Shown only on dev.sailors.media and local dev servers (click the version in the footer).",
-  "version": "1.2",
-  "unreleased": [
-    {
-      "area": [
-        "Media",
-        "Teams"
-      ],
-      "text": "Favicon (browser tab icon) and home-screen icon on every page"
-    },
-    {
-      "area": [
-        "Teams"
-      ],
-      "text": "Recently uploaded box hidden; file list takes the full width"
-    }
-  ],
+  "version": "1.3",
+  "unreleased": [],
   "releases": [
+    {
+      "version": "1.3",
+      "date": "2026-12-10",
+      "notes": [
+        {
+          "area": [
+            "Media",
+            "Teams"
+          ],
+          "text": "Favicon (browser tab icon) and home-screen icon on every page"
+        },
+        {
+          "area": [
+            "Teams"
+          ],
+          "text": "Recently uploaded box hidden; file list takes the full width"
+        }
+      ]
+    },
     {
       "version": "1.2",
       "date": "2026-12-09",
