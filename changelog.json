@@ -1,29 +1,35 @@
 {
   "_doc": "Shared changelog of sailors.media (Media + Teams + Apps Script). 'version' = what is live on production. New work on the dev branch goes to 'unreleased'; when dev is merged to main, move those entries into a new release on top of 'releases' and bump 'version'. Shown only on dev.sailors.media and local dev servers (click the version in the footer).",
-  "version": "1.5",
+  "version": "1.6",
   "unreleased": [
     {
       "area": [
         "API"
       ],
       "text": "New API (PHP + MySQL, private repo api): file list cache, ingest from Apps Script, stats and sign-ups (also still written to the stats sheet), status. Dev only so far"
-    },
-    {
-      "area": [
-        "Media",
-        "Teams"
-      ],
-      "text": "Folder names dictionary (filerules.js): subfolders get readable names with the Drive name in grey, e.g. Onboard cameras (1.OnB), Day 1, Group A · Race 1"
-    },
-    {
-      "area": [
-        "Media",
-        "Teams"
-      ],
-      "text": "By folder: no extra \"Main folder\" row when all files of a section are in its main folder"
     }
   ],
   "releases": [
+    {
+      "version": "1.6",
+      "date": "2026-12-11",
+      "notes": [
+        {
+          "area": [
+            "Media",
+            "Teams"
+          ],
+          "text": "Folder names dictionary (filerules.js): subfolders get readable names with the Drive name in grey, e.g. Onboard cameras (1.OnB), Day 1, Group A · Race 1"
+        },
+        {
+          "area": [
+            "Media",
+            "Teams"
+          ],
+          "text": "By folder: no extra \"Main folder\" row when all files of a section are in its main folder"
+        }
+      ]
+    },
     {
       "version": "1.5",
       "date": "2026-12-11",
