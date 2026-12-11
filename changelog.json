@@ -1,6 +1,6 @@
 {
   "_doc": "Shared changelog of sailors.media (Media + Teams + Apps Script). 'version' = what is live on production. New work on the dev branch goes to 'unreleased'; when dev is merged to main, move those entries into a new release on top of 'releases' and bump 'version'. Shown only on dev.sailors.media and local dev servers (click the version in the footer).",
-  "version": "1.4",
+  "version": "1.5",
   "unreleased": [
     {
       "area": [
@@ -10,6 +10,25 @@
     }
   ],
   "releases": [
+    {
+      "version": "1.5",
+      "date": "2026-12-11",
+      "notes": [
+        {
+          "area": [
+            "Media"
+          ],
+          "text": "Rounds without line-ups (no teams in rounds.json) show only the date notice, no folders"
+        },
+        {
+          "area": [
+            "Media",
+            "Teams"
+          ],
+          "text": "Shared file rules (teams/filerules.js) for Media and Teams: Anthems and Athlete Portraits list only the teams of the round; Anthems shows one file per team (highest _vN version, then the newest). A round can override the rules in rounds.json (fileRules)"
+        }
+      ]
+    },
     {
       "version": "1.4",
       "date": "2026-12-11",
