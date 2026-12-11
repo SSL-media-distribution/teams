@@ -10,6 +10,9 @@
  *                  (team codes from the round's groups in rounds.json)
  *   latestVersion  sections that keep one file per team: the highest _vN in the name
  *                  (_v02 = 2, no _v = 0), on a tie the newest file
+ *
+ * FOLDER_NAMES: how Drive subfolder names are shown on the pages (Drive itself is not renamed).
+ * The Drive name is shown next to it in grey when it differs. Names not listed: "_" becomes a space.
  */
 window.FileRules = (function () {
   const DEFAULTS = { roundOnly: ['Anthems', 'Athlete Portraits'], latestVersion: ['Anthems'] };
@@ -30,5 +33,35 @@ window.FileRules = (function () {
     return out.filter(f => !r.latestVersion.includes(f.c) || keep.has(f));
   }
 
-  return { DEFAULTS, apply, version };
+  // Subfolder name in Drive -> name on the page
+  const FOLDER_NAMES = {
+    '1.OnB': 'Onboard cameras',
+    '2.Race': 'Race footage',
+    'ITVs': 'Interviews',
+    'Pre-Graphics': 'Pre-race graphics',
+    'Team Lineups': 'Team line-ups',
+    'Team lineups': 'Team line-ups',
+    'Special_action': 'Special action',
+    'VNR_Round 1-8': 'News Package 1/8'
+  };
+  // Folders the Apps Script shows under another name (Config.gs "sub"): page name -> real Drive name
+  const DRIVE_NAMES = { 'Selects': '04.Selects' };
+  // Patterns: Day_01 -> Day 1, GrA_R1 -> Group A · Race 1
+  const PATTERNS = [
+    [/^Day_0*(\d+)$/i, m => 'Day ' + m[1]],
+    [/^Gr([A-D])_R(\d+)$/i, m => 'Group ' + m[1].toUpperCase() + ' · Race ' + m[2]]
+  ];
+  function folderName(seg) {
+    if (FOLDER_NAMES[seg]) return FOLDER_NAMES[seg];
+    for (const [re, fn] of PATTERNS) { const m = re.exec(seg); if (m) return fn(m); }
+    return seg.replace(/_/g, ' ');
+  }
+  /** Subfolder path "Day_01/ITVs" -> { name: 'Day 1 / Interviews', drive: 'Day_01/ITVs' or '' when the same }. */
+  function folderLabel(path) {
+    const segs = (path || '').split('/').filter(Boolean);
+    const name = segs.map(folderName).join(' / '), drive = segs.map(x => DRIVE_NAMES[x] || x).join('/');
+    return { name, drive: drive.replace(/_/g, ' ') === name ? '' : drive };
+  }
+
+  return { DEFAULTS, FOLDER_NAMES, apply, version, folderName, folderLabel };
 })();
