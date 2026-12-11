@@ -7,6 +7,18 @@
         "API"
       ],
       "text": "New API (PHP + MySQL, private repo api): file list cache, ingest from Apps Script, stats and sign-ups (also still written to the stats sheet), status. Dev only so far"
+    },
+    {
+      "area": [
+        "Media"
+      ],
+      "text": "Rounds without line-ups (no teams in rounds.json) show only the date notice, no folders"
+    },
+    {
+      "area": [
+        "Media"
+      ],
+      "text": "Anthems and Athlete Portraits list only the teams of the round"
     }
   ],
   "releases": [
