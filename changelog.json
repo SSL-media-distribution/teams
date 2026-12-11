@@ -1,8 +1,71 @@
 {
   "_doc": "Shared changelog of sailors.media (Media + Teams + Apps Script). 'version' = what is live on production. New work on the dev branch goes to 'unreleased'; when dev is merged to main, move those entries into a new release on top of 'releases' and bump 'version'. Shown only on dev.sailors.media and local dev servers (click the version in the footer).",
-  "version": "1.3",
-  "unreleased": [],
+  "version": "1.4",
+  "unreleased": [
+    {
+      "area": [
+        "API"
+      ],
+      "text": "New API (PHP + MySQL, private repo api): file list cache, ingest from Apps Script, stats and sign-ups (also still written to the stats sheet), status. Dev only so far"
+    }
+  ],
   "releases": [
+    {
+      "version": "1.4",
+      "date": "2026-12-11",
+      "notes": [
+        {
+          "area": [
+            "Media",
+            "Teams"
+          ],
+          "text": "\"Stay up to date\" box above the footer: email sign-up with consent"
+        },
+        {
+          "area": [
+            "Apps Script"
+          ],
+          "text": "Media (v9) and Teams (v14) save sign-ups to the Subscribers tab of the stats sheet"
+        },
+        {
+          "area": [
+            "Media",
+            "Teams"
+          ],
+          "text": "Dev only: \"Reset browser data\" button in the changelog panel clears what the site saved in the browser"
+        },
+        {
+          "area": [
+            "Media"
+          ],
+          "text": "Semi-final (1/2) and Final pages connected to their Drive folders (still marked \"soon\" until the line-ups are known)"
+        },
+        {
+          "area": [
+            "Media"
+          ],
+          "text": "Final page shows the races as \"Grand Final\" and \"Petit Final\" instead of Group A / Group B (groupLabels in rounds.json)"
+        },
+        {
+          "area": [
+            "Media"
+          ],
+          "text": "Fix: a round switched to \"live\" in rounds.json no longer stays on the \"soon\" notice because of the old copy in pages/*.json"
+        },
+        {
+          "area": [
+            "Teams"
+          ],
+          "text": "rounds.json: race days per round (start, end, days)."
+        },
+        {
+          "area": [
+            "Apps Script"
+          ],
+          "text": "Media and Teams scripts read groups, team names and finished/live status from rounds.json instead of Config.gs."
+        }
+      ]
+    },
     {
       "version": "1.3",
       "date": "2026-12-10",

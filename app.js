@@ -15,9 +15,12 @@ fetch('/teams/changelog.json?'+Date.now()).then(r=>{if(!r.ok)throw r.status;retu
   const li=n=>`<li>${(n.area||[]).map(a=>`<span class="clt">${esc(a)}</span>`).join('')}${esc(n.text)}</li>`;
   const un=L.unreleased||[];
   $('#cl').innerHTML=`<div class="clw"><h3>Changelog <span class="cld">· visible on dev only</span></h3>`+
+    `<div class="clr"><p><b>Browser data on this device</b> · ${localStorage.length} items (saved file lists, last selection, sign-up). Clearing makes the page behave like a first visit.</p><button type="button" id="clrb">Reset browser data</button></div>`+
     (un.length?`<h3>On dev, not in production <span class="clu">unreleased</span></h3><ul>${un.map(li).join('')}</ul>`:'')+
     (L.releases||[]).map(r=>`<h3>v${esc(r.version)} <span class="cld">· ${esc(r.date||'')}</span></h3><ul>${(r.notes||[]).map(li).join('')}</ul>`).join('')+'</div>';
   v.innerHTML=`<button type="button" class="vb dev" aria-expanded="false" aria-controls="cl">v${esc(L.version)} <span class="vd">dev</span> <span class="va">▴</span></button>`;
+  // dev only: clear everything this site saved in the browser (localStorage, sessionStorage; the sm_dev cookie and the password login stay), reload without #selection
+  $('#clrb').onclick=e=>{const n=localStorage.length;try{localStorage.clear();sessionStorage.clear()}catch(x){}e.target.disabled=true;e.target.previousElementSibling.innerHTML=`<b>Cleared ${n} items.</b> Reloading the page…`;setTimeout(()=>{location.href=location.pathname},800)};
   const b=v.querySelector('button');b.onclick=()=>{const c=$('#cl'),open=c.hidden;c.hidden=!open;b.setAttribute('aria-expanded',String(open));if(open)c.scrollIntoView({block:'nearest',behavior:'smooth'})};
 }).catch(()=>{});
 let mode='team',grp=null,fold=null;
@@ -224,3 +227,26 @@ fetch('../pages/'+PG+'.json?'+Date.now()).then(r=>{if(!r.ok)throw 'page';return 
   $('#out').addEventListener('click',e=>{const t=!e.target.closest('.acts')&&e.target.closest('.ch.tg');if(!t)return;const sc=t.parentElement,l=sc.dataset.l;sc.classList.toggle('closed');try{localStorage.removeItem('tf_closed_'+PGID)}catch(e){}});
   ['#optGroup','#optGen'].forEach(s=>$(s).onchange=render);$('#q').oninput=render;
 }).catch(e=>{document.body.classList.add('ready');$('#out').innerHTML='<div class="empty">Could not load the file list.</div>';console.error(e)});
+
+// "Stay up to date" box above the footer (added 10 Dec 2026): email + consent -> Apps Script doPost (ev 'subscribe')
+// -> stats sheet tab "Subscribers" (one row per address; rows sent from dev are marked "dev"). Hidden after a sign-up.
+(function(){
+  try{if(localStorage.getItem('sm_sub'))return}catch(e){}
+  const w=document.querySelector('.wrap');if(!w)return;
+  w.insertAdjacentHTML('beforeend',`<section class="subs" id="subs"><form id="subf" novalidate>
+<h2>Stay up to date</h2><p class="sd">Leave your email and we'll let you know when new material is available.</p>
+<div class="sr"><input type="email" id="sube" placeholder="name@company.com" autocomplete="email" aria-label="Email address"><button type="submit">Subscribe</button></div>
+<label class="sc"><input type="checkbox" id="subc"><span>I agree that SSL Gold Cup stores my email address to send me updates about new material. I can unsubscribe at any time.</span></label>
+<p class="se" id="suberr" role="alert"></p></form></section>`);
+  const f=$('#subf'),em=$('#sube'),ok=$('#subc'),er=$('#suberr'),bt=f.querySelector('button');
+  em.oninput=ok.onchange=()=>{er.textContent=''};
+  f.onsubmit=ev=>{ev.preventDefault();const m=em.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){er.textContent='Enter a valid email address.';em.focus();return}
+    if(!ok.checked){er.textContent='Tick the box to agree.';return}
+    if(!CFG||!CFG.dataUrl){er.textContent="Couldn't send right now. Try again in a moment.";return}
+    er.textContent='';bt.disabled=true;bt.textContent='Sending…';
+    fetch(CFG.dataUrl,{method:'POST',mode:'no-cors',body:JSON.stringify({ev:'subscribe',email:m,consent:true,pg:PGID,v:VID,dev:NOSTATS})})
+      .then(()=>{try{localStorage.setItem('sm_sub','1')}catch(e){}$('#subs').innerHTML='<p class="sok">&#10003; Thanks, you\'re on the list.</p>'})
+      .catch(()=>{bt.disabled=false;bt.textContent='Subscribe';er.textContent="Couldn't send right now. Try again in a moment."});
+  };
+})();
