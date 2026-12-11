@@ -16,9 +16,10 @@
     },
     {
       "area": [
-        "Media"
+        "Media",
+        "Teams"
       ],
-      "text": "Anthems and Athlete Portraits list only the teams of the round; Anthems shows one file per team (highest _vN version, then the newest)"
+      "text": "Shared file rules (teams/filerules.js) for Media and Teams: Anthems and Athlete Portraits list only the teams of the round; Anthems shows one file per team (highest _vN version, then the newest). A round can override the rules in rounds.json (fileRules)"
     }
   ],
   "releases": [
