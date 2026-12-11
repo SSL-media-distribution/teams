@@ -83,8 +83,9 @@ function section(fo,fs,tagFn,shut){
     const items=fs.filter(x=>(x.s||'')===s);
     const rows=items.map(f=>{const [ic,lab]=ICON(f.m);
       return `<div class="row"><span class="ic ${ic}">${lab}</span><a class="fn" ${fdata(f)} href="${VIEW(f.id)}" target="_blank" rel="noopener">${esc(f.n)}<small>${fmtDate(f.d)}</small></a><span class="tags">${tagFn(f)}</span>${acts(f)}</div>`}).join('');
-    const name=esc(s.replace(/_/g,' ')||'Main folder'),fa=facts(s?pidOf(items):fo.id,s?s.split('/').pop().replace(/_/g,' '):fo.label,fo.label);
-    if(fold)html+=`<details class="dsub"${subs.length===1?" open":""}><summary><span class="fo">&#128193;</span>${name}<span class="cnt">${items.length} files</span>${fa}</summary>${rows}</details>`;
+    const FL=s?(window.FileRules?FileRules.folderLabel(s):{name:s.replace(/_/g,' '),drive:''}):{name:'Main folder',drive:''},name=esc(FL.name)+(FL.drive?` <span class="fo-o">(${esc(FL.drive)})</span>`:''),fa=facts(s?pidOf(items):fo.id,s?(window.FileRules?FileRules.folderName(s.split('/').pop()):s.split('/').pop().replace(/_/g,' ')):fo.label,fo.label);
+    if(fold&&subs.length===1&&!s)html+=rows; // only the main folder: the section header already has its links
+    else if(fold)html+=`<details class="dsub"${subs.length===1?" open":""}><summary><span class="fo">&#128193;</span><span>${name}</span><span class="cnt">${items.length} files</span>${fa}</summary>${rows}</details>`;
     else{if(subs.length>1||s)html+=`<div class="sub"><span>${name}</span>${fa}</div>`;html+=rows}
   }
   return html+'</div></section>';
