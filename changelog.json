@@ -45,6 +45,14 @@
         "API"
       ],
       "text": "New API (PHP + MySQL, private repo api): file list cache, ingest from Apps Script, stats and sign-ups (also still written to the stats sheet), status. Dev only so far"
+    },
+    {
+      "area": "Teams",
+      "text": "rounds.json: race days per round (start, end, days)."
+    },
+    {
+      "area": "Apps Script",
+      "text": "Media and Teams scripts read groups, team names and finished/live status from rounds.json instead of Config.gs."
     }
   ],
   "releases": [
