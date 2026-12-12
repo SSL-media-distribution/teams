@@ -1,0 +1,50 @@
+name: Switch to the Final (one-time)
+
+# One-time job: 13 Dec 2026 00:00 Rio (03:00 UTC). Sets rounds.json current=final,
+# final live, 1-2 done, pushes to main (production) and syncs dev.
+# Safe to re-run: it does nothing unless current is still "1-2" and the year is 2026.
+on:
+  schedule:
+    - cron: '0 3 13 12 *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  switch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Update rounds.json
+        id: edit
+        run: |
+          if [ "$(date -u +%Y)" != "2026" ]; then echo "Not 2026, skipping"; exit 0; fi
+          python3 - <<'PY'
+          import json, os
+          d = json.load(open('rounds.json'))
+          if d.get('current') != '1-2':
+              print('current is', d.get('current'), '- nothing to do')
+          else:
+              d['current'] = 'final'
+              d['rounds']['1-2']['status'] = 'done'
+              d['rounds']['final']['status'] = 'live'
+              with open('rounds.json', 'w') as f:
+                  json.dump(d, f, indent=1, ensure_ascii=False)
+                  f.write('\n')
+              print('switched to final')
+          PY
+      - name: Commit and push to main, then sync dev
+        run: |
+          git config user.name "SSL-media-distribution"
+          git config user.email "SSL-media-distribution@users.noreply.github.com"
+          git add rounds.json
+          if git diff --cached --quiet; then echo "No change"; exit 0; fi
+          git commit -m "Switch current round to the Final"
+          for i in 1 2 3; do git push origin HEAD:main && break; git pull --rebase origin main; done
+          git fetch origin dev
+          git checkout -B dev origin/dev
+          git merge --no-edit origin/main && git push origin dev || echo "dev sync failed - merge main into dev by hand"

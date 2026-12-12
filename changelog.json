@@ -1,7 +1,9 @@
 {
   "_doc": "Shared changelog of sailors.media (Media + Teams + Apps Script). 'version' = what is live on production. New work on the dev branch goes to 'unreleased'; when dev is merged to main, move those entries into a new release on top of 'releases' and bump 'version'. Shown only on dev.sailors.media and local dev servers (click the version in the footer).",
   "version": "1.8",
-  "unreleased": [],
+  "unreleased": [
+    { "area": "Teams", "text": "Scheduled automatic switch to the Final round (13 Dec, 00:00 Rio time)." }
+  ],
   "releases": [
     {
       "version": "1.8",
