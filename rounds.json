@@ -1,6 +1,6 @@
 {
  "_about": "Shared round settings for all sailors.media pages (Media, Teams, admin). Edit here when the round changes: 'current', each round's 'status' (done | live | soon), groups and team names. Folders and page texts stay in each repo's pages/*.json.",
- "current": "1-4",
+ "current": "1-2",
  "rounds": {
   "1-32": {
    "label": "1/32",
@@ -145,7 +145,7 @@
   },
   "1-4": {
    "label": "1/4",
-   "status": "live",
+   "status": "done",
    "start": "2026-12-07",
    "end": "2026-12-11",
    "days": [
@@ -193,7 +193,7 @@
   },
   "1-2": {
    "label": "1/2",
-   "status": "soon",
+   "status": "live",
    "start": "2026-12-12",
    "end": "2026-12-12",
    "days": [
@@ -208,7 +208,20 @@
     "t2": "#fecaca",
     "t3": "#7f1d1d"
    },
-   "groups": {},
+   "groups": {
+    "A": [
+     "CAN",
+     "ESP",
+     "GBR",
+     "USA"
+    ],
+    "B": [
+     "FRA",
+     "LTU",
+     "POR",
+     "SUI"
+    ]
+   },
    "soon": "Semi-finals · 12 December 2026"
   },
   "final": {
@@ -228,7 +241,20 @@
     "t2": "#e9d5ff",
     "t3": "#581c87"
    },
-   "groups": {},
+   "groups": {
+    "A": [
+     "CAN",
+     "ESP",
+     "FRA",
+     "LTU"
+    ],
+    "B": [
+     "GBR",
+     "POR",
+     "SUI",
+     "USA"
+    ]
+   },
    "groupLabels": {
     "A": "Grand Final",
     "B": "Petit Final"
