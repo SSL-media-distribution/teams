@@ -1,7 +1,28 @@
 {
   "_doc": "Shared changelog of sailors.media (Media + Teams + Apps Script). 'version' = what is live on production. New work on the dev branch goes to 'unreleased'; when dev is merged to main, move those entries into a new release on top of 'releases' and bump 'version'. Shown only on dev.sailors.media and local dev servers (click the version in the footer).",
   "version": "1.7",
-  "unreleased": [],
+  "unreleased": [
+    {
+      "area": [
+        "Teams"
+      ],
+      "text": "Round menu in the header like on Media: 1/4, 1/2 and Final"
+    },
+    {
+      "area": [
+        "Media",
+        "Teams"
+      ],
+      "text": "By folder: folders with no files are hidden"
+    },
+    {
+      "area": [
+        "Media",
+        "Teams"
+      ],
+      "text": "Old links to a finished round (from mail, chat, bookmarks) open the current round; the round menu still opens past rounds"
+    }
+  ],
   "releases": [
     {
       "version": "1.7",

@@ -134,3 +134,6 @@ body.nonews #news{display:none}
 .clr button{padding:6px 12px;border:1px solid #f59e0b;border-radius:8px;background:#fff;color:#92400e;font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
 .clr button:hover{background:#fef3c7}.clr button:disabled{opacity:.6;cursor:default}
 @media (max-width:600px){.clr{flex-direction:column;align-items:flex-start}}
+.nav a.on{background:#fff;color:var(--acc)}.nav a:hover{background:rgba(255,255,255,.3)}.nav a.on:hover{background:#fff}
+.nav a.soon{background:transparent;border:1px dashed rgba(255,255,255,.55);color:rgba(255,255,255,.8);padding:4px 11px}
+.nav a.soon:hover{background:rgba(255,255,255,.15)}
