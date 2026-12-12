@@ -1,0 +1,38 @@
+{
+ "page": "teams-final",
+ "dataUrl": "https://script.google.com/macros/s/AKfycbyYspzMrDhZRSarwl1830tvASzz6psAD1aceSIHrrKJy0-NIw-pHICEKO_gtNtjFJuKnA/exec",
+ "title": "Team Files · Gold Cup Final",
+ "sub": "Browse by team, by group or by folder. Pick your team to see every file that features it — plus the shared footage from the races you sailed in.",
+ "folders": [
+  {
+   "id": "1dHfdZ_8ZYx5pCqniDOYh0M0RCUKuF4nT",
+   "label": "Interviews",
+   "orig": "01.ITVs"
+  },
+  {
+   "id": "1HeFM4xvAwiXhf39TdwwMYQed5M__Wrcg",
+   "label": "Broadcast Footage – Selects",
+   "orig": "04.Selects"
+  },
+  {
+   "id": "1O66ot-BV4ruXOY9XdiXfaXyNDOaPDtuf",
+   "label": "Onboard Cameras",
+   "orig": "1.OnB"
+  },
+  {
+   "id": "1It2i-he_46cIcZmeLDOzk5Xcq9XI6c6o",
+   "label": "Social Media Clips",
+   "orig": "06.Socials"
+  },
+  {
+   "id": "1_KDD8gAmkvwLwtWOCMtOOiDuM7CbsZph",
+   "label": "Anthems",
+   "orig": "04_Anthems_Rio"
+  },
+  {
+   "id": "1cHLVYgicVjdh1q7Y_TooF9Gmex5i0_PQ",
+   "label": "Athlete Portraits",
+   "orig": "1.Portrait"
+  }
+ ]
+}
