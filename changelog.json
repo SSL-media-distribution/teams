@@ -1,22 +1,27 @@
 {
   "_doc": "Shared changelog of sailors.media (Media + Teams + Apps Script). 'version' = what is live on production. New work on the dev branch goes to 'unreleased'; when dev is merged to main, move those entries into a new release on top of 'releases' and bump 'version'. Shown only on dev.sailors.media and local dev servers (click the version in the footer).",
-  "version": "1.6",
-  "unreleased": [
-    {
-      "area": [
-        "API"
-      ],
-      "text": "New API (PHP + MySQL, private repo api): file list cache, ingest from Apps Script, stats and sign-ups (also still written to the stats sheet), status. Dev only so far"
-    },
-    {
-      "area": [
-        "Teams",
-        "Apps Script"
-      ],
-      "text": "Round 1/2 (semi-finals) is live: new Teams pages 1/2 and Final, groups for 1/2, Grand Final and Petit Final; 1/4 marked done"
-    }
-  ],
+  "version": "1.7",
+  "unreleased": [],
   "releases": [
+    {
+      "version": "1.7",
+      "date": "2026-12-12",
+      "notes": [
+        {
+          "area": [
+            "API"
+          ],
+          "text": "New API (PHP + MySQL, private repo api): file list cache, ingest from Apps Script, stats and sign-ups (also still written to the stats sheet), status. Dev only so far"
+        },
+        {
+          "area": [
+            "Teams",
+            "Apps Script"
+          ],
+          "text": "Round 1/2 (semi-finals) is live: new Teams pages 1/2 and Final, groups for 1/2, Grand Final and Petit Final; 1/4 marked done"
+        }
+      ]
+    },
     {
       "version": "1.6",
       "date": "2026-12-11",
