@@ -26,7 +26,17 @@ fetch('/teams/changelog.json?'+Date.now()).then(r=>{if(!r.ok)throw r.status;retu
 let mode='team',grp=null,fold=null;
 const PG=window.PAGE;
 const RND=fetch('/teams/rounds.json?'+Date.now()).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(d=>{try{localStorage.setItem('tf_rounds',JSON.stringify(d))}catch(e){}return d}).catch(()=>{try{return JSON.parse(localStorage.getItem('tf_rounds'))}catch(e){return null}});
+// Old links: a finished round opened from outside the site (mail, chat, bookmark) goes to the current round, keeping #selection.
+// Opened from a sailors.media page (round menu, admin) it stays, so the archive is still reachable.
+RND.then(R=>{try{const me=PG.replace(/^(media|teams)-/,''),cur=R&&R.current,r=R&&R.rounds&&R.rounds[me];let ref='';try{ref=document.referrer?new URL(document.referrer).hostname:''}catch(e){}
+  const inSite=ref===location.hostname||/(^|\.)sailors\.media$/.test(ref);
+  if(r&&r.status==='done'&&cur&&cur!==me&&R.rounds[cur]&&!inSite)location.replace('../'+cur+'/'+location.hash)}catch(e){}});
 const PGID=PG,NOGRP=()=>!Object.keys(CFG.groups||{}).length;
+// Round menu (like Media), only the rounds listed in TEAMS_NAV that exist in rounds.json; 'soon' rounds dashed.
+const TEAMS_NAV=['1-4','1-2','final'];
+let ROUNDS=[];
+function drawNav(){const cur=PG.replace(/^teams-/,'');$('#nav').innerHTML=ROUNDS.map(([k,l,soon])=>`<a href="../${k}/" class="${k===cur?'on':soon?'soon':''}">${esc(l)}${soon&&k!==cur?' · soon':''}</a>`).join('')}
+RND.then(R=>{if(R&&R.rounds){ROUNDS=TEAMS_NAV.filter(k=>R.rounds[k]).map(k=>[k,R.rounds[k].label,R.rounds[k].status==='soon']);drawNav()}});
 
 const VID=(()=>{try{let v=localStorage.getItem('tf_vid');if(!v){v=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('tf_vid',v)}return v}catch(e){return 'anon'}})();
 // No stats from dev.sailors.media or a local dev server (they would mix with real clicks in the stats sheet).
@@ -66,7 +76,7 @@ function drawPicker(){
   }else if(mode==='group'){
     h='<p class="lbl">Choose a group</p><div class="gchips">'+Object.entries(CFG.groups).map(([g,ts])=>{const on=g===grp;return `<button class="gchip" data-g="${g}" style="background:var(--g${g}${on?3:1});border-color:var(--g${g}2);color:${on?'#fff':`var(--g${g}3)`}"><b>Group ${g}</b><small>${ts.slice().sort().join(' · ')}</small></button>`}).join('')+'</div>';
   }else{
-    h='<p class="lbl">Choose a folder</p><div class="fchips">'+CFG.folders.map((f,i)=>{const n=DATA.files.filter(x=>x.c===f.label).length;return `<button class="fchip${fold===i?' on':''}" data-f="${i}"><b>${esc(f.label)}</b><small>${esc(f.orig)} · ${n} files</small></button>`}).join('')+'</div>';
+    h='<p class="lbl">Choose a folder</p><div class="fchips">'+CFG.folders.map((f,i)=>{const n=DATA.files.filter(x=>x.c===f.label).length;if(!n&&fold!==i)return '';return `<button class="fchip${fold===i?' on':''}" data-f="${i}"><b>${esc(f.label)}</b><small>${esc(f.orig)} · ${n} files</small></button>`}).join('')+'</div>';
   }
   $('#pick').innerHTML=(NOGRP()?'<p class="note">Team and group view opens once the line-up for this round is confirmed.</p>':'')+h;
   document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{team=b.dataset.t;go();track('team',{key:team})});
@@ -184,7 +194,7 @@ document.addEventListener('click',e=>{
   const nt=e.target.closest('button.nt');if(nt){const box=nt.parentElement.nextElementSibling,open=nt.getAttribute('aria-expanded')==='true';box.hidden=open;nt.setAttribute('aria-expanded',String(!open));nt.setAttribute('aria-label',open?'Show files':'Hide files');return}
   if(e.target.closest('button.nmore')){NEWSX+=8;drawNews()}
 });
-function applyHead(c){$('#title').textContent=c.title;document.title=c.title+' · SSL Gold Cup';if(c.sub)$('#subt').textContent=c.sub;if(c.theme)Object.entries(c.theme).forEach(([k,v])=>document.documentElement.style.setProperty('--'+k,v));if(c.showNav&&c.nav)$('#nav').innerHTML=c.nav.map(n=>`<a href="?p=${n.p}" class="${n.p===PGID?'on':''}">${esc(n.label)}</a>`).join('')}
+function applyHead(c){$('#title').textContent=c.title;document.title=c.title+' · SSL Gold Cup';if(c.sub)$('#subt').textContent=c.sub;if(c.theme)Object.entries(c.theme).forEach(([k,v])=>document.documentElement.style.setProperty('--'+k,v));drawNav()}
 function folderFallback(c){CFG=c;applyHead(c);document.body.classList.add('ready');document.querySelector('.panel').style.display='none';
   $('#out').innerHTML='<p class="sum"><b>Folders</b> <span class="hint">— the file list is temporarily unavailable, open the folders directly in Google Drive</span></p><div class="fchips" style="margin-top:10px">'+c.folders.map(f=>`<a class="fchip" style="text-decoration:none" target="_blank" rel="noopener" data-fid="${esc(f.id)}" href="https://drive.google.com/drive/folders/${encodeURIComponent(f.id)}"><b>${esc(f.label)}</b><small>${esc(f.orig)} · open in Google Drive ↗</small></a>`).join('')+'</div>';
   $('#foot').textContent='Basic view · live file list temporarily unavailable';
