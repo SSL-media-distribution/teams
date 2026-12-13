@@ -1,6 +1,6 @@
 {
  "_about": "Shared round settings for all sailors.media pages (Media, Teams, admin). Edit here when the round changes: 'current', each round's 'status' (done | live | soon), groups and team names. Folders and page texts stay in each repo's pages/*.json.",
- "current": "1-2",
+ "current": "final",
  "rounds": {
   "1-32": {
    "label": "1/32",
@@ -193,7 +193,7 @@
   },
   "1-2": {
    "label": "1/2",
-   "status": "live",
+   "status": "done",
    "start": "2026-12-12",
    "end": "2026-12-12",
    "days": [
@@ -226,7 +226,7 @@
   },
   "final": {
    "label": "Final",
-   "status": "soon",
+   "status": "live",
    "start": "2026-12-13",
    "end": "2026-12-13",
    "days": [
